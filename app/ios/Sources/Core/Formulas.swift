@@ -160,9 +160,38 @@ enum Formulas {
         let risers: Int
         let riserHeightIn: Double
         let treads: Int
+        let treadIn: Double
         let totalRunIn: Double
         let stringerIn: Double
+
+        /// Pitch of the flight, in degrees from the floor.
+        var angleDeg: Double { atan2(riserHeightIn, treadIn) * 180 / .pi }
+        /// The stride rule: two risers plus one tread (comfortable at 24–25 in, 60–64 cm).
+        var strideIn: Double { 2 * riserHeightIn + treadIn }
     }
+
+    /// Stringers under a stair `widthIn` wide, no more than `maxSpacingIn` apart (16 in, or
+    /// 40 cm in metric), and never fewer than two.
+    static func stringers(widthIn: Double, maxSpacingIn: Double) -> Int {
+        guard widthIn > 0, maxSpacingIn > 0 else { return 2 }
+        return max(2, up(widthIn / maxSpacingIn) + 1)
+    }
+
+    /// Stock lengths sold for stringer boards: even feet from 8 to 20 ft, or 2.4 to 6 m.
+    static let usBoardFeet: [Double] = [8, 10, 12, 14, 16, 18, 20]
+    static let metricBoardMetres: [Double] = [2.4, 3.0, 3.6, 4.2, 4.8, 5.4, 6.0]
+
+    /// The shortest stock board, in inches, that holds a stringer `stringerIn` long plus one
+    /// tread for the level and plumb cuts at the ends; nil when no stock length is long enough.
+    static func stringerBoard(stringerIn: Double, treadIn: Double, metric: Bool) -> Double? {
+        let need = stringerIn + treadIn
+        let stock = metric ? metricBoardMetres.map { $0 / Metric.mPerIn } : usBoardFeet.map { $0 * 12 }
+        return stock.first { $0 >= need - 1e-6 }
+    }
+
+    /// US building code (IRC R311.7.5): risers at most 7¾ in, treads at least 10 in.
+    static let ircMaxRiserIn = 7.75
+    static let ircMinTreadIn = 10.0
 
     /// Fewest risers that keep each riser at or under `maxRiserIn`.
     static func stairs(totalRiseIn: Double, maxRiserIn: Double, treadDepthIn: Double) -> Stairs? {
@@ -171,6 +200,6 @@ enum Formulas {
         let treads = risers - 1
         let run = Double(treads) * treadDepthIn
         return Stairs(risers: risers, riserHeightIn: totalRiseIn / Double(risers), treads: treads,
-                      totalRunIn: run, stringerIn: (totalRiseIn * totalRiseIn + run * run).squareRoot())
+                      treadIn: treadDepthIn, totalRunIn: run, stringerIn: (totalRiseIn * totalRiseIn + run * run).squareRoot())
     }
 }

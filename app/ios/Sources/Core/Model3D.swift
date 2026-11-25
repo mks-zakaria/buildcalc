@@ -136,11 +136,11 @@ enum Model3D {
         return parts
     }
 
-    /// The real number of steps, 3' wide, with the upper floor as a landing.
+    /// The real number of steps at the stair's width, with the upper floor as a landing.
     static func stairs(_ v: Values) -> [Part] {
         guard let rise = pos(v.length("rise")), let maxRiser = pos(v.inch("maxRiser")), let tread = pos(v.inch("tread")),
               let s = Formulas.stairs(totalRiseIn: rise, maxRiserIn: maxRiser, treadDepthIn: tread), s.risers <= 60 else { return [] }
-        let width: Float = 36
+        let width = f(min(240, pos(v.inch("width")) ?? 36))
         var parts: [Part] = []
         for i in 0..<s.treads {
             let h = Double(i + 1) * s.riserHeightIn

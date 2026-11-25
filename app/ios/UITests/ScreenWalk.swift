@@ -24,7 +24,7 @@ final class ScreenWalk: XCTestCase {
         snap("01-home")
         app.swipeUp(); snap("02-home-bottom")
 
-        let tools = ["concrete", "gravel", "block", "rebar", "drywall", "roofing", "rafters", "framing", "stairs", "lumber", "tile", "paint", "convert"]
+        let tools = ["concrete", "gravel", "block", "rebar", "drywall", "roofing", "rafters", "framing", "stairs", "cutlist", "lumber", "tile", "paint", "convert"]
         for (i, id) in tools.enumerated() {
             launch(["-screen", id, "-demo"])
             XCTAssertTrue(app.staticTexts["calc.primary"].waitForExistence(timeout: 8))

@@ -148,6 +148,7 @@ private struct Show {
 
 enum Catalog {
     static let fractionID = "fraction"
+    static let cutListID = "cutlist"
 
     static let all: [Calculator] = [concrete, gravel, block, rebar, drywall, roofing, rafters, framing, stairs, lumber, tile, paint, convert]
 
@@ -478,28 +479,55 @@ enum Catalog {
     // MARK: stairs
 
     static let stairs = Calculator(
-        id: "stairs", title: "Stairs", subtitle: "Risers, treads, stringer", symbol: "stairs",
+        id: "stairs", title: "Stairs", subtitle: "Risers, stringers, layout", symbol: "stairs",
         fields: [
             Field(id: "rise", label: "Total rise", kind: .feetInches),
             Field(id: "maxRiser", label: "Max riser height", kind: .inches(), def: "7 3/4", mdef: "18"),
             Field(id: "tread", label: "Tread depth", kind: .inches(), def: "10", mdef: "27"),
+            Field(id: "width", label: "Stair width", kind: .inches(), def: "36", mdef: "90"),
+            Field(id: "treadThick", label: "Tread thickness", kind: .inches(), def: "1", mdef: "3"),
         ],
-        note: "Uses the fewest risers that stay at or under your maximum riser height. Stringer length is the straight line from top to bottom. Stair rules differ by place, so check your local code.",
-        mnote: "Uses the fewest risers that stay at or under your maximum riser height. A step is comfortable when two risers plus one tread come to 60–64 cm. Stringer length is the straight line from top to bottom. Stair rules differ by place, so check your local code.",
+        note: "Uses the fewest risers that stay at or under your maximum riser height. Mark each step on the stringer with the framing square set to the riser and tread figures. Cut the bottom of the stringer shorter by one tread thickness so the first step comes out the same height as the others. Stringers are spaced at most 16 in apart; each board allows one extra tread of length for the end cuts. A step is comfortable when two risers plus one tread come to 24–25 in. The code check uses the IRC (7¾ in riser, 10 in tread); local rules can differ.",
+        mnote: "Uses the fewest risers that stay at or under your maximum riser height. Mark each step on the stringer with the rise and going figures. Cut the bottom of the stringer shorter by one tread thickness so the first step comes out the same height as the others. Stringers are spaced at most 40 cm apart; each board allows one extra tread of length for the end cuts. A step is comfortable when two risers plus one tread come to 60–64 cm. Stair rules differ by place, so check your local code.",
         compute: { v in
             guard let rise = positive(v.length("rise")), let maxRiser = positive(v.inch("maxRiser")),
                   let tread = positive(v.inch("tread")),
                   let s = Formulas.stairs(totalRiseIn: rise, maxRiserIn: maxRiser, treadDepthIn: tread) else { return [] }
             let show = Show(v)
+            let width = positive(v.inch("width")) ?? (v.metric ? 90 / 2.54 : 36)
+            let stringers = Formulas.stringers(widthIn: width, maxSpacingIn: v.metric ? 40 / 2.54 : 16)
             var rows = [
-                buy(L("Risers"), whole(s.risers)),
+                row(L("Risers"), whole(s.risers)),
                 row(L("Riser height"), show.small(s.riserHeightIn)),
                 row(L("Treads"), whole(s.treads)),
+            ]
+            if let board = Formulas.stringerBoard(stringerIn: s.stringerIn, treadIn: tread, metric: v.metric) {
+                let size = v.metric ? Fmt.num(board * Metric.mPerIn, 1) + " m" : Fmt.num(board / 12, 0) + " ft 2×12"
+                rows.append(buy(L("Stringer boards"), "\(stringers) × \(size)"))
+            } else {
+                rows.append(buy(L("Stringers"), whole(stringers)))
+            }
+            rows += [
                 row(L("Total run"), show.cut(s.totalRunIn)),
                 row(L("Stringer length"), show.cut(s.stringerIn)),
+                row(L("Stair angle"), Fmt.num(s.angleDeg, 1) + "°"),
+                row(v.metric ? L("Layout marks (rise × going)") : L("Framing square (rise × run)"),
+                    show.small(s.riserHeightIn) + " × " + show.small(tread)),
             ]
-            if v.metric {
-                rows.append(row(L("Step comfort (2 risers + tread)"), Fmt.num((2 * s.riserHeightIn + tread) * 2.54, 1) + " cm"))
+            if let t = positive(v.inch("treadThick")) {
+                rows.append(row(L("Cut stringer bottom by"), show.small(t)))
+            }
+            let stride = s.strideIn
+            let (low, high) = v.metric ? (60 / 2.54, 64 / 2.54) : (24.0, 25.0)
+            let comfort = stride < low - 1e-6 ? L("short stride") : stride > high + 1e-6 ? L("long stride") : L("comfortable")
+            // in decimal inches: as feet-inches 24.6 in would read 2' 5/8"
+            let strideText = v.metric ? show.small(stride) : Fmt.num(stride, 1) + " in"
+            rows.append(row(L("Step comfort (2 risers + tread)"), strideText + " · " + comfort))
+            if !v.metric {
+                var problems: [String] = []
+                if s.riserHeightIn > Formulas.ircMaxRiserIn + 1e-6 { problems.append(L("riser over 7¾ in")) }
+                if tread < Formulas.ircMinTreadIn - 1e-6 { problems.append(L("tread under 10 in")) }
+                rows.append(row(L("IRC code check"), problems.isEmpty ? L("passes") : problems.joined(separator: ", ")))
             }
             return rows
         })

@@ -18,13 +18,25 @@ final class BuildCalcUITests: XCTestCase {
         field.typeText(text)
     }
 
+    /// Scrolls until `element` sits fully between the navigation bar and the ad strip. A card
+    /// scrolled up under the bar still counts as hittable, and the tap then lands on the bar.
+    private func reveal(_ element: XCUIElement) {
+        let window = app.windows.firstMatch.frame
+        for _ in 0..<8 {
+            let f = element.frame
+            if f.minY < window.minY + 120 { app.swipeDown(velocity: .slow) }
+            else if f.maxY > window.maxY - 140 { app.swipeUp(velocity: .slow) }
+            else { return }
+        }
+    }
+
     /// Every tool on the home screen opens, shows its form and comes back.
     func testEveryToolOpens() {
-        let tools = ["concrete", "gravel", "block", "rebar", "drywall", "roofing", "rafters", "framing", "stairs", "lumber", "tile", "paint", "convert"]
+        let tools = ["concrete", "gravel", "block", "rebar", "drywall", "roofing", "rafters", "framing", "stairs", "cutlist", "lumber", "tile", "paint", "convert"]
         for id in tools {
             let card = app.buttons["tool.\(id)"]
-            for _ in 0..<3 where !(card.exists && card.isHittable) { app.swipeUp() }
             XCTAssertTrue(card.waitForExistence(timeout: 5), "\(id) card missing")
+            reveal(card)
             card.tap()
             XCTAssertTrue(app.staticTexts["calc.primary"].waitForExistence(timeout: 5), "\(id) did not open")
             XCTAssertTrue(app.buttons["calc.clear"].exists)
@@ -52,6 +64,47 @@ final class BuildCalcUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["calc.primary"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["calc.primary"].label, "1.36")
         XCTAssertEqual(app.textFields["field.length.ft"].value as? String, "10")
+    }
+
+    /// Cut list: one 30 × 20 part fits one 96 × 48 sheet; adding a 90 × 46 part needs a second
+    /// sheet; a part bigger than the sheet is flagged; the plan saves and reopens from History.
+    func testCutList() {
+        let card = app.buttons["tool.cutlist"]
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        reveal(card)
+        card.tap()
+        XCTAssertEqual(app.staticTexts["calc.primary"].label, "Enter parts")
+        type("30", into: "cut.part.0.length")
+        type("20", into: "cut.part.0.width")
+        XCTAssertEqual(app.staticTexts["calc.primary"].label, "1")
+
+        app.buttons["Done"].tap()
+        app.buttons["cut.add"].tap()
+        type("90", into: "cut.part.1.length")
+        type("46", into: "cut.part.1.width")
+        XCTAssertEqual(app.staticTexts["calc.primary"].label, "2")
+
+        app.buttons["Done"].tap()
+        app.buttons["cut.add"].tap()
+        type("100", into: "cut.part.2.length")
+        type("50", into: "cut.part.2.width")
+        app.buttons["Done"].tap()
+        let warning = app.staticTexts["cut.tooBig"]
+        for _ in 0..<4 where !warning.exists { app.swipeUp() }
+        XCTAssertTrue(warning.exists, "too-big part not flagged")
+        XCTAssertEqual(app.staticTexts["calc.primary"].label, "2")
+
+        let save = app.buttons["calc.save"]
+        for _ in 0..<4 where !(save.exists && save.isHittable) { app.swipeUp() }
+        save.tap()
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.buttons["home.history"].tap()
+        let saved = app.staticTexts["Cut List"].firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 5), "cut list not in history")
+        saved.tap()
+        XCTAssertTrue(app.staticTexts["calc.primary"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["calc.primary"].label, "2")
+        XCTAssertEqual(app.textFields["cut.part.1.length"].value as? String, "90")
     }
 
     /// 8' − 3 1/2" on the keypad = 7' 8-1/2".

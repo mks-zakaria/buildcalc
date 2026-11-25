@@ -28,6 +28,7 @@ struct BuildCalcApp: App {
 enum Route: Hashable {
     case tool(String, restore: [String: String]?)
     case fraction(restore: String?)
+    case cutList(restore: String?)
     case history
     case about
 }
@@ -61,6 +62,7 @@ struct RootView: View {
             if let i = args.firstIndex(of: "-screen"), i + 1 < args.count {
                 switch args[i + 1] {
                 case "fraction": path = [.fraction(restore: nil)]
+                case Catalog.cutListID: path = [.cutList(restore: args.contains("-demo") ? DebugDemo.cutList(metric: Prefs.metric) : nil)]
                 case "history": path = [.history]
                 case "about": path = [.about]
                 default:
@@ -91,6 +93,7 @@ struct RootView: View {
                     case .tool(let id, let restore):
                         if let calc = Catalog.find(id) { CalculatorScreen(calc: calc, restore: restore) }
                     case .fraction(let restore): FractionScreen(restore: restore)
+                    case .cutList(let restore): CutListScreen(restore: restore)
                     case .history: HistoryScreen(path: $path)
                     case .about: AboutScreen()
                     }

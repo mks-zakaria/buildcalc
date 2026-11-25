@@ -34,6 +34,18 @@ enum DebugDemo {
         "convert": ["value": "3.5"],
     ]
 
+    /// A base cabinet out of 3/4" ply (18 mm): two sides, bottom, top rails, shelf, back, doors.
+    static func cutList(metric: Bool) -> String {
+        var s = CutListState.fresh(metric: metric)
+        s.price = metric ? "48" : "62"
+        let us = [("Side", "34 1/2", "23 1/4", "2"), ("Bottom", "34 1/2", "23 1/4", "1"), ("Rail", "34 1/2", "4", "2"),
+                  ("Shelf", "34 1/2", "22", "2"), ("Back", "35", "34 1/2", "1"), ("Door", "17 7/16", "30", "2")]
+        let mm = [("Side", "876", "590", "2"), ("Bottom", "876", "590", "1"), ("Rail", "876", "100", "2"),
+                  ("Shelf", "876", "560", "2"), ("Back", "890", "876", "1"), ("Door", "443", "762", "2")]
+        s.parts = (metric ? mm : us).map { CutList.Part(name: $0.0, length: $0.1, width: $0.2, qty: $0.3) }
+        return s.json
+    }
+
     static func inputs(for calc: Calculator, metric: Bool) -> [String: String] {
         calc.defaults(metric: metric).merging((metric ? self.metric : inputs)[calc.id] ?? [:]) { $1 }
     }

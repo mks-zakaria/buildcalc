@@ -97,6 +97,35 @@ final class FormulaTests: XCTestCase {
         XCTAssertEqual(s?.totalRunIn, 130)
         XCTAssertEqual(s?.stringerIn ?? 0, 169.0, accuracy: 0.1)
         XCTAssertNil(Formulas.stairs(totalRiseIn: 0, maxRiserIn: 7.75, treadDepthIn: 10))
+        XCTAssertEqual(s?.angleDeg ?? 0, 37.65, accuracy: 0.01)
+        XCTAssertEqual(s?.strideIn ?? 0, 25.43, accuracy: 0.01)
+    }
+
+    func testStairExtras() {
+        // 36" wide at 16" max spacing: 3 gaps → 4 stringers; narrow stairs still get 2
+        XCTAssertEqual(Formulas.stringers(widthIn: 36, maxSpacingIn: 16), 4)
+        XCTAssertEqual(Formulas.stringers(widthIn: 32, maxSpacingIn: 16), 3)
+        XCTAssertEqual(Formulas.stringers(widthIn: 10, maxSpacingIn: 16), 2)
+        // 169" stringer + 10" tread = 179" → the 16' board (192"); nothing past 20'
+        XCTAssertEqual(Formulas.stringerBoard(stringerIn: 169, treadIn: 10, metric: false), 192)
+        XCTAssertNil(Formulas.stringerBoard(stringerIn: 250, treadIn: 10, metric: false))
+
+        // 9' 1 1/2" rise with the defaults: 15 risers of 7.3", run 140", stringer 177.7" + 10" → 16'
+        let c = Catalog.stairs
+        let rows = c.compute(Values(raw: c.defaults.merging(["rise.ft": "9", "rise.in": "1 1/2"]) { $1 }))
+        let r = Dictionary(uniqueKeysWithValues: rows.map { ($0.label, $0.value) })
+        XCTAssertEqual(rows.first?.label, "Risers")
+        XCTAssertEqual(r["Risers"], "15")
+        XCTAssertEqual(r["Stringer boards"], "4 × 16 ft 2×12")
+        XCTAssertEqual(rows.first { $0.isBuy == true }?.label, "Stringer boards")
+        XCTAssertEqual(r["Stair angle"], "36.1°")
+        XCTAssertEqual(r["Step comfort (2 risers + tread)"], "24.6 in · comfortable")
+        XCTAssertEqual(r["IRC code check"], "passes")
+
+        // An 8" riser limit with a 9" tread breaks both IRC rules
+        let steep = c.compute(Values(raw: c.defaults.merging(["rise.ft": "8", "maxRiser": "8", "tread": "9"]) { $1 }))
+        let check = steep.first { $0.label == "IRC code check" }?.value ?? ""
+        XCTAssertTrue(check.contains("7¾") && check.contains("10 in"), check)
     }
 
     // MARK: whole calculators, as the screen calls them
@@ -264,7 +293,13 @@ final class FormulaTests: XCTestCase {
         XCTAssertEqual(s["Riser height"], "17.5 cm")
         XCTAssertEqual(s["Treads"], "15")
         XCTAssertEqual(s["Total run"], "4.05 m")
-        XCTAssertEqual(s["Step comfort (2 risers + tread)"], "62 cm")
+        XCTAssertEqual(s["Step comfort (2 risers + tread)"], "62 cm · comfortable")
+        // stringer 4.92 m + one 27 cm tread = 5.19 m → 5.4 m boards; 90 cm wide at 40 cm max → 4
+        XCTAssertEqual(s["Stringer boards"], "4 × 5.4 m")
+        XCTAssertEqual(s["Stair angle"], "32.9°")
+        XCTAssertEqual(s["Layout marks (rise × going)"], "17.5 cm × 27 cm")
+        XCTAssertEqual(s["Cut stringer bottom by"], "3 cm")
+        XCTAssertNil(s["IRC code check"])
 
         // 45° is 12 in 12
         XCTAssertEqual(Values(raw: ["p": "45"], metric: true).pitch("p") ?? 0, 12, accuracy: 1e-9)

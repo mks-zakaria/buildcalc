@@ -11,7 +11,8 @@ struct HomeScreen: View {
     /// Trade groups, in the order a job runs: ground, structure, roof and finish, then the tools.
     static let groups: [(title: String, ids: [String])] = [
         ("Concrete & Site", ["concrete", "gravel", "block", "rebar"]),
-        ("Framing", ["framing", "rafters", "stairs", "lumber"]),
+        ("Framing", ["framing", "rafters"]),
+        ("Carpentry", ["stairs", Catalog.cutListID, "lumber"]),
         ("Roof & Interior", ["roofing", "drywall", "tile", "paint"]),
         ("Tools", ["convert"]),
     ]
@@ -29,7 +30,7 @@ struct HomeScreen: View {
                 }
 
                 ForEach(Self.groups, id: \.title) { group in
-                    let calcs = group.ids.compactMap(Catalog.find)
+                    let calcs = group.ids.compactMap { HomeTool.find($0, metric: metric) }
                     VStack(alignment: .leading, spacing: Theme.S.sm) {
                         Text(L(group.title)).sectionHeader()
                         // A plain grid, not a lazy one: 13 cards, and cards stay put when you come back.
@@ -37,8 +38,8 @@ struct HomeScreen: View {
                             ForEach(Array(stride(from: 0, to: calcs.count, by: 2)), id: \.self) { i in
                                 GridRow {
                                     ForEach(calcs[i..<min(i + 2, calcs.count)]) { calc in
-                                        ToolCard(symbol: calc.symbol, title: L(calc.title(metric: metric)), subtitle: L(calc.subtitle(metric: metric))) {
-                                            path.append(.tool(calc.id, restore: nil))
+                                        ToolCard(symbol: calc.symbol, title: calc.title, subtitle: calc.subtitle) {
+                                            path.append(calc.id == Catalog.cutListID ? .cutList(restore: nil) : .tool(calc.id, restore: nil))
                                         }
                                         .accessibilityIdentifier("tool.\(calc.id)")
                                     }
@@ -77,6 +78,8 @@ struct HomeScreen: View {
                         Button {
                             if item.toolID == Catalog.fractionID {
                                 path.append(.fraction(restore: item.inputs["expression"]))
+                            } else if item.toolID == Catalog.cutListID {
+                                path.append(.cutList(restore: item.inputs["state"]))
                             } else {
                                 path.append(.tool(item.toolID, restore: item.inputs))
                             }
@@ -145,5 +148,21 @@ private struct ToolCard: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// A card on Home: one of the form calculators, or the cut list, which has its own screen.
+private struct HomeTool: Identifiable {
+    let id: String
+    let symbol: String
+    let title: String
+    let subtitle: String
+
+    static func find(_ id: String, metric: Bool) -> HomeTool? {
+        if id == Catalog.cutListID {
+            return HomeTool(id: id, symbol: "square.split.2x2", title: L("Cut List"), subtitle: L("Sheets and boards, least waste"))
+        }
+        guard let c = Catalog.find(id) else { return nil }
+        return HomeTool(id: id, symbol: c.symbol, title: L(c.title(metric: metric)), subtitle: L(c.subtitle(metric: metric)))
     }
 }

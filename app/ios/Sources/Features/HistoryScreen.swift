@@ -92,6 +92,8 @@ struct HistoryScreen: View {
     private func open(_ item: SavedCalc) {
         if item.toolID == Catalog.fractionID {
             path.append(.fraction(restore: item.inputs["expression"]))
+        } else if item.toolID == Catalog.cutListID {
+            path.append(.cutList(restore: item.inputs["state"]))
         } else if Catalog.find(item.toolID) != nil {
             path.append(.tool(item.toolID, restore: item.inputs))
         }
