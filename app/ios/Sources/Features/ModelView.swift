@@ -41,7 +41,8 @@ struct ModelView: View {
     @State private var yaw: Float
     @State private var dragStart: Float?
 
-    static let backdrop = UIColor(red: 0.13, green: 0.15, blue: 0.18, alpha: 1)
+    /// Theme.slab (tokens.json "slab"): the stage matches the answer panel above it.
+    static let backdrop = UIColor(hex: 0x141A22)
 
     init(parts: [Part], startYaw: Float, snapshotter: ModelSnapshotter? = nil) {
         self.parts = parts
@@ -103,7 +104,7 @@ private struct Stage: UIViewRepresentable {
         let (view, root) = Self.makeView()
         context.coordinator.root = root
         remember(view)
-        Self.build(parts, yaw: yaw, into: root)
+        Self.build(parts, yaw: yaw, into: root, floor: true)
         return view
     }
 
@@ -115,7 +116,7 @@ private struct Stage: UIViewRepresentable {
 
     func updateUIView(_ view: ARView, context: Context) {
         remember(view)
-        if let root = context.coordinator.root { Self.build(parts, yaw: yaw, into: root) }
+        if let root = context.coordinator.root { Self.build(parts, yaw: yaw, into: root, floor: true) }
     }
 
     static func build(_ parts: [Part], yaw: Float, into root: Entity, aspect: Float = 2.2, floor: Bool = false) {
@@ -125,12 +126,22 @@ private struct Stage: UIViewRepresentable {
         holder.scale = SIMD3(repeating: 1 / radius)
         holder.position = -center / radius
         if floor {
-            // a flat, slightly lighter disc under the model, so it sits on something
-            let r = footprint * 1.18
-            let disc = ModelEntity(mesh: .generateCylinder(height: r * 0.004, radius: r),
-                                   materials: [UnlitMaterial(color: UIColor(red: 0.19, green: 0.22, blue: 0.27, alpha: 1))])
-            disc.position = [center.x, floorY - r * 0.004, center.z]
-            holder.addChild(disc)
+            // A blueprint grid floor under the model, so it sits on a drawing board and reads
+            // to scale: 12 cells across the footprint, faint lines, a slightly brighter border.
+            let half = footprint * 1.25
+            let step = half * 2 / 12
+            let thick = half * 0.006
+            let faint = UnlitMaterial(color: UIColor(hex: 0x2C3A4C))
+            let edge = UnlitMaterial(color: UIColor(hex: 0x3D5068))
+            for i in 0...12 {
+                let o = -half + Float(i) * step
+                let m = (i == 0 || i == 12) ? edge : faint
+                let along = ModelEntity(mesh: .generateBox(size: [half * 2, thick * 0.2, thick]), materials: [m])
+                along.position = [center.x, floorY - thick, center.z + o]
+                let across = ModelEntity(mesh: .generateBox(size: [thick, thick * 0.2, half * 2]), materials: [m])
+                across.position = [center.x + o, floorY - thick, center.z]
+                holder.addChild(along); holder.addChild(across)
+            }
         }
         for part in parts {
             let mesh: MeshResource = part.cylinder

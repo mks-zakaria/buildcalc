@@ -183,18 +183,6 @@ struct ResultCard: View {
     }
 }
 
-/// Graph-paper lines every 20 points, a heavier feel left to the stroke that draws them.
-private struct BlueprintGrid: Shape {
-    func path(in rect: CGRect) -> Path {
-        var p = Path()
-        var x = rect.minX
-        while x <= rect.maxX { p.move(to: CGPoint(x: x, y: rect.minY)); p.addLine(to: CGPoint(x: x, y: rect.maxY)); x += 20 }
-        var y = rect.minY
-        while y <= rect.maxY { p.move(to: CGPoint(x: rect.minX, y: y)); p.addLine(to: CGPoint(x: rect.maxX, y: y)); y += 20 }
-        return p
-    }
-}
-
 /// Lays chips out left to right and wraps to the next line when the row is full.
 private struct Flow: Layout {
     var spacing: CGFloat = 6

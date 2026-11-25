@@ -1,31 +1,57 @@
 import SwiftUI
 
+/// Home: the last few calculations to pick up again, the feet-inch keypad one tap away, then the
+/// calculators grouped by trade so the one you need is where you expect it.
 struct HomeScreen: View {
     @Binding var path: [Route]
+    @Environment(HistoryStore.self) private var history
     @AppStorage(Prefs.unitsKey) private var units = UnitSystem.imperial.rawValue
     private var metric: Bool { units == UnitSystem.metric.rawValue }
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+
+    /// Trade groups, in the order a job runs: ground, structure, roof and finish, then the tools.
+    static let groups: [(title: String, ids: [String])] = [
+        ("Concrete & Site", ["concrete", "gravel", "block", "rebar"]),
+        ("Framing", ["framing", "rafters", "stairs", "lumber"]),
+        ("Roof & Interior", ["roofing", "drywall", "tile", "paint"]),
+        ("Tools", ["convert"]),
+    ]
 
     var body: some View {
         ScrollView {
-            LazyVGrid(columns: columns, spacing: 12) {
-                ForEach(Catalog.all) { calc in
-                    ToolCard(symbol: calc.symbol, title: L(calc.title(metric: metric)), subtitle: L(calc.subtitle(metric: metric))) {
-                        path.append(.tool(calc.id, restore: nil))
-                    }
-                    .accessibilityIdentifier("tool.\(calc.id)")
-                }
+            VStack(alignment: .leading, spacing: Theme.S.lg) {
+                if !history.items.isEmpty { recent }
+
                 // Feet-inch-fraction maths only matters in US units.
                 if !metric {
-                    ToolCard(symbol: "plus.forwardslash.minus", title: L("Feet & Inches"), subtitle: L("Fraction calculator")) {
-                        path.append(.fraction(restore: nil))
+                    Button { path.append(.fraction(restore: nil)) } label: { keypadBanner }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("tool.fraction")
+                }
+
+                ForEach(Self.groups, id: \.title) { group in
+                    let calcs = group.ids.compactMap(Catalog.find)
+                    VStack(alignment: .leading, spacing: Theme.S.sm) {
+                        Text(L(group.title)).sectionHeader()
+                        // A plain grid, not a lazy one: 13 cards, and cards stay put when you come back.
+                        Grid(horizontalSpacing: Theme.S.md, verticalSpacing: Theme.S.md) {
+                            ForEach(Array(stride(from: 0, to: calcs.count, by: 2)), id: \.self) { i in
+                                GridRow {
+                                    ForEach(calcs[i..<min(i + 2, calcs.count)]) { calc in
+                                        ToolCard(symbol: calc.symbol, title: L(calc.title(metric: metric)), subtitle: L(calc.subtitle(metric: metric))) {
+                                            path.append(.tool(calc.id, restore: nil))
+                                        }
+                                        .accessibilityIdentifier("tool.\(calc.id)")
+                                    }
+                                    if i + 1 >= calcs.count { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) }
+                                }
+                            }
+                        }
                     }
-                    .accessibilityIdentifier("tool.fraction")
                 }
             }
-            .padding(16)
+            .padding(Theme.S.lg)
         }
-        .background(Theme.page)
+        .background(Theme.bg)
         .navigationTitle("Build Calc")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -40,6 +66,55 @@ struct HomeScreen: View {
             }
         }
     }
+
+    /// The last three saved calculations, each reopening with its inputs.
+    private var recent: some View {
+        VStack(alignment: .leading, spacing: Theme.S.sm) {
+            Text(L("Recent")).sectionHeader()
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: Theme.S.sm) {
+                    ForEach(history.items.prefix(3)) { item in
+                        Button {
+                            if item.toolID == Catalog.fractionID {
+                                path.append(.fraction(restore: item.inputs["expression"]))
+                            } else {
+                                path.append(.tool(item.toolID, restore: item.inputs))
+                            }
+                        } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.rows.first?.value ?? "—").font(Theme.F.number(18)).foregroundStyle(Theme.text).lineLimit(1)
+                                Text(item.toolTitle).font(Theme.F.caption).foregroundStyle(Theme.textMuted).lineLimit(1)
+                            }
+                            .frame(minWidth: 120, alignment: .leading)
+                            .padding(.horizontal, Theme.S.md).padding(.vertical, Theme.S.sm + 2)
+                            .card()
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("home.recent")
+                    }
+                }
+            }
+        }
+    }
+
+    /// The feet-inch-fraction keypad, as a slab banner: it is the tool people open most.
+    private var keypadBanner: some View {
+        HStack(spacing: Theme.S.md) {
+            Image(systemName: "plus.forwardslash.minus")
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(Color(UIColor(hex: 0x1A0D04)))
+                .frame(width: 48, height: 48)
+                .background(Theme.slabAccent, in: RoundedRectangle(cornerRadius: Theme.R.sm, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L("Feet & Inches")).font(Theme.F.headline).foregroundStyle(Theme.onSlab)
+                Text(L("Fraction calculator")).font(Theme.F.label).foregroundStyle(Theme.onSlabMuted)
+            }
+            Spacer(minLength: Theme.S.sm)
+            Image(systemName: "chevron.right").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.onSlabMuted)
+        }
+        .padding(Theme.S.lg)
+        .slabPanel()
+    }
 }
 
 private struct ToolCard: View {
@@ -50,21 +125,24 @@ private struct ToolCard: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: Theme.S.sm) {
                 Image(systemName: symbol)
-                    .font(.system(size: 24, weight: .semibold))
+                    .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(Theme.accent)
-                    .frame(height: 30)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(.headline).foregroundStyle(Theme.ink)
-                    Text(subtitle).font(.footnote).foregroundStyle(Theme.dim)
+                    .frame(width: 40, height: 40)
+                    .background(Theme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: Theme.R.sm, style: .continuous))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                    Text(subtitle).font(.system(size: 14)).foregroundStyle(Theme.textMuted)
                         .lineLimit(2, reservesSpace: true)
                         .multilineTextAlignment(.leading)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(14)
+            .padding(Theme.S.md + 2)
             .card()
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

@@ -231,3 +231,11 @@
 "Saved" = "Guardado";
 "block" = "bloco";
 "board ft" = "board ft";
+
+"Breakdown" = "Discriminação";
+"Concrete & Site" = "Betão e terreno";
+"Framing" = "Carpintaria";
+"Roof & Interior" = "Telhado e interior";
+"Tools" = "Ferramentas";
+"Recent" = "Recentes";
+"How it's worked out" = "Como é calculado";

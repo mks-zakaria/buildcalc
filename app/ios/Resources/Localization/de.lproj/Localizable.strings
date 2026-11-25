@@ -232,3 +232,11 @@
 "Saved" = "Gesichert";
 "block" = "Stein";
 "board ft" = "Board-Fuß";
+
+"Breakdown" = "Aufschlüsselung";
+"Concrete & Site" = "Beton & Gelände";
+"Framing" = "Holzbau";
+"Roof & Interior" = "Dach & Innenausbau";
+"Tools" = "Werkzeuge";
+"Recent" = "Zuletzt";
+"How it's worked out" = "So wird gerechnet";

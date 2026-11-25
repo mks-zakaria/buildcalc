@@ -1,0 +1,169 @@
+{
+  "_about": "Build Calc 'Jobsite Blueprint' tokens, dark.",
+  "color": {
+    "bg": "#0C0F13",
+    "surface": "#171B21",
+    "field": "#222831",
+    "border": "#2C333C",
+    "border-input": "#7A8492",
+    "text": "#F3F5F8",
+    "text-muted": "#A0AAB8",
+    "accent": "#FF8A3D",
+    "on-accent": "#1A0D04",
+    "slab": "#0A0D11",
+    "on-slab": "#FFFFFF",
+    "on-slab-muted": "#A7B1BF",
+    "slab-accent": "#FF8A3D",
+    "grid": "#1E2733",
+    "success": "#4CC38A",
+    "danger": "#FF6B6B",
+    "warning": "#F5A524"
+  },
+  "pairs": [
+    [
+      "text",
+      "bg"
+    ],
+    [
+      "text",
+      "surface"
+    ],
+    [
+      "text",
+      "field"
+    ],
+    [
+      "text-muted",
+      "bg"
+    ],
+    [
+      "text-muted",
+      "surface"
+    ],
+    [
+      "text-muted",
+      "field"
+    ],
+    [
+      "on-accent",
+      "accent"
+    ],
+    [
+      "accent",
+      "surface"
+    ],
+    [
+      "accent",
+      "bg"
+    ],
+    [
+      "on-slab",
+      "slab"
+    ],
+    [
+      "on-slab-muted",
+      "slab"
+    ],
+    [
+      "slab-accent",
+      "slab"
+    ],
+    [
+      "success",
+      "surface"
+    ],
+    [
+      "danger",
+      "surface"
+    ],
+    [
+      "warning",
+      "surface"
+    ],
+    [
+      "border-input",
+      "surface",
+      "ui"
+    ],
+    [
+      "accent",
+      "surface",
+      "ui"
+    ]
+  ],
+  "font": {
+    "sans": "SF Pro (system)",
+    "numbers": "SF Pro Rounded, tabular figures",
+    "mono": "SF Mono"
+  },
+  "type": {
+    "caption": {
+      "size": 13,
+      "line": 16,
+      "weight": 600
+    },
+    "label": {
+      "size": 15,
+      "line": 20,
+      "weight": 600
+    },
+    "body": {
+      "size": 17,
+      "line": 22,
+      "weight": 400
+    },
+    "headline": {
+      "size": 20,
+      "line": 25,
+      "weight": 700
+    },
+    "title": {
+      "size": 28,
+      "line": 34,
+      "weight": 800
+    },
+    "number": {
+      "size": 22,
+      "line": 26,
+      "weight": 700
+    },
+    "display": {
+      "size": 52,
+      "line": 56,
+      "weight": 800
+    }
+  },
+  "space": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    48
+  ],
+  "radius": {
+    "sm": 10,
+    "md": 14,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow": {
+    "card": "0 1 3 rgba(16,24,40,.08)",
+    "pop": "0 12 32 rgba(16,24,40,.18)"
+  },
+  "motion": {
+    "fast": "120ms",
+    "base": "220ms",
+    "ease": "spring(0.35, 0.85)"
+  },
+  "layout": {
+    "gutter": 16,
+    "min-touch": 48,
+    "field-height": 52,
+    "key-height": 64,
+    "max-content": 640
+  }
+}

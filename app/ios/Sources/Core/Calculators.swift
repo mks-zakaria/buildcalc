@@ -73,6 +73,9 @@ struct ResultRow: Codable, Equatable, Identifiable {
     let value: String
     /// Marks the total cost, which the result card shows in its own band.
     var isCost: Bool? = nil
+    /// Marks the quantity people buy from (bags, sheets, bundles, studs…): the answer panel
+    /// shows it beside the main result. Optional, so older saved history still decodes.
+    var isBuy: Bool? = nil
 }
 
 struct Calculator: Identifiable {
@@ -110,6 +113,8 @@ struct Calculator: Identifiable {
 // MARK: output
 
 private func row(_ label: String, _ value: String) -> ResultRow { ResultRow(label: label, value: value) }
+/// A purchase quantity: shown in the answer panel next to the main result.
+private func buy(_ label: String, _ value: String) -> ResultRow { ResultRow(label: label, value: value, isBuy: true) }
 private func costRow(_ amount: Double) -> ResultRow { ResultRow(label: L("Cost"), value: Fmt.money(amount), isCost: true) }
 private func positive(_ x: Double?) -> Double? { x.flatMap { $0 > 0 ? $0 : nil } }
 private func whole(_ n: Int) -> String { Fmt.num(Double(n), 0) }
@@ -207,7 +212,7 @@ enum Catalog {
                 let m3 = cubicFeet * Metric.m3PerCuFt
                 var rows = [row(L("Cubic metres"), Fmt.num(m3, 2)), row(L("Litres"), Fmt.num(m3 * 1000, 0))]
                 for bag in Formulas.metricBagYield {
-                    rows.append(row(LF("%ld kg bags of ready-mix", bag.kg), whole(Formulas.up(m3 * 1000 / bag.litres))))
+                    rows.append(buy(LF("%ld kg bags of ready-mix", bag.kg), whole(Formulas.up(m3 * 1000 / bag.litres))))
                 }
                 rows.append(row(L("Cement, 25 kg bags (mix it yourself)"), whole(Formulas.up(m3 * Formulas.cementKgPerM3 / 25))))
                 rows.append(row(L("Sand (approx.)"), Fmt.num(m3 * Formulas.sandM3PerM3, 2) + " m³"))
@@ -218,7 +223,7 @@ enum Catalog {
             let yards = cubicFeet / Formulas.cubicFeetPerYard
             var rows = [row(L("Cubic yards"), Fmt.num(yards, 2)), row(L("Cubic feet"), Fmt.num(cubicFeet, 1))]
             for bag in Formulas.bagYield {
-                rows.append(row(LF("%ld lb bags", bag.pounds), whole(Formulas.bags(cubicFeet: cubicFeet, yield: bag.cubicFeet))))
+                rows.append(buy(LF("%ld lb bags", bag.pounds), whole(Formulas.bags(cubicFeet: cubicFeet, yield: bag.cubicFeet))))
             }
             if let p = price { rows.append(costRow(yards * p)) }
             return rows
@@ -261,7 +266,7 @@ enum Catalog {
                     row(L("Cubic metres"), Fmt.num(m3, 2)),
                     row(L("Tonnes (approx.)"), Fmt.num(yards * material.tonsPerYard * Metric.tonnesPerShortTon, 2)),
                     row(L("Area"), show.area(area)),
-                    row(L("50 L bags"), whole(Formulas.up(m3 * 1000 / 50))),
+                    buy(L("50 L bags"), whole(Formulas.up(m3 * 1000 / 50))),
                 ]
                 if let p = price { rows.append(costRow(m3 * p)) }
                 return rows
@@ -271,7 +276,7 @@ enum Catalog {
                 row(L("Tons (approx.)"), Fmt.num(yards * material.tonsPerYard, 2)),
                 row(L("Cubic feet"), Fmt.num(cubicFeet, 1)),
                 row(L("Area"), show.area(area)),
-                row(L("2 cu ft bags"), whole(Formulas.up(cubicFeet / 2))),
+                buy(L("2 cu ft bags"), whole(Formulas.up(cubicFeet / 2))),
             ]
             if let p = price { rows.append(costRow(yards * p)) }
             return rows
@@ -295,7 +300,7 @@ enum Catalog {
             let face = blockFace(v)
             let blocks = Formulas.up(Formulas.withWaste(l * h / (face.lengthIn * face.heightIn), v.num("waste") ?? 0))
             var rows = [
-                row(L("Blocks"), whole(blocks)),
+                buy(L("Blocks"), whole(blocks)),
                 row(L("Courses"), whole(Formulas.up(h / face.heightIn))),
                 row(L("Wall area"), Show(v).area(l * h / 144)),
             ]
@@ -372,7 +377,7 @@ enum Catalog {
             let sheet = sizes[min(v.choice("sheet"), sizes.count - 1)]
             let gallons = Formulas.jointCompoundGallons(areaSqFt: area), tape = Formulas.drywallTapeFeet(areaSqFt: area)
             return [
-                row(L("Sheets"), whole(Formulas.up(area / sheet))),
+                buy(L("Sheets"), whole(Formulas.up(area / sheet))),
                 row(L("Board area"), Show(v).area(net, 0)),
                 row(L("Screws (approx.)"), whole(Formulas.drywallScrews(areaSqFt: area))),
                 row(L("Joint compound"), v.metric ? Fmt.num(gallons * Metric.litresPerGal, 0) + " L" : Fmt.num(gallons, 1) + " gal"),
@@ -404,7 +409,7 @@ enum Catalog {
                 let m2 = area * Metric.m2PerSqFt
                 var rows = [
                     row(L("Roof area, with waste"), show.area(area)),
-                    row(L("Shingle packs (3 m² each)"), whole(Formulas.up(m2 / 3))),
+                    buy(L("Shingle packs (3 m² each)"), whole(Formulas.up(m2 / 3))),
                     row(L("Roof area"), show.area(net)),
                     row(L("Pitch factor"), Fmt.num(factor, 3)),
                 ]
@@ -414,7 +419,7 @@ enum Catalog {
             let squares = area / Formulas.squareSqFt
             var rows = [
                 row(L("Squares"), Fmt.num(squares, 1)),
-                row(L("Shingle bundles"), whole(Formulas.up(squares * Formulas.bundlesPerSquare))),
+                buy(L("Shingle bundles"), whole(Formulas.up(squares * Formulas.bundlesPerSquare))),
                 row(L("Roof area"), show.area(net, 0)),
                 row(L("Pitch factor"), Fmt.num(factor, 3)),
             ]
@@ -463,7 +468,7 @@ enum Catalog {
             guard let l = positive(v.length("length")) else { return [] }
             let studs = Formulas.studCount(wallLengthIn: l, spacingIn: studSpacing(v)) + Int(v.num("extra") ?? 0)
             return [
-                row(L("Studs"), whole(studs)),
+                buy(L("Studs"), whole(studs)),
                 v.metric ? row(L("Plate timber"), Fmt.num(l * Metric.mPerIn * 3, 2) + " m")
                          : row(L("Plate lumber"), Fmt.num(l / 12 * 3, 1) + " " + L("linear ft")),
                 row(L("Wall length"), Show(v).length(l)),
@@ -487,7 +492,7 @@ enum Catalog {
                   let s = Formulas.stairs(totalRiseIn: rise, maxRiserIn: maxRiser, treadDepthIn: tread) else { return [] }
             let show = Show(v)
             var rows = [
-                row(L("Risers"), whole(s.risers)),
+                buy(L("Risers"), whole(s.risers)),
                 row(L("Riser height"), show.small(s.riserHeightIn)),
                 row(L("Treads"), whole(s.treads)),
                 row(L("Total run"), show.cut(s.totalRunIn)),
@@ -551,7 +556,7 @@ enum Catalog {
             let area = Formulas.withWaste(net, v.num("waste") ?? 0)
             let tiles = Formulas.tileCount(areaSqFt: area, tileLengthIn: tl, tileWidthIn: tw)
             var rows = [row(L("Pieces"), whole(tiles))]
-            if let box = positive(v.num("perBox")) { rows.append(row(L("Boxes"), whole(Formulas.up(Double(tiles) / box)))) }
+            if let box = positive(v.num("perBox")) { rows.append(buy(L("Boxes"), whole(Formulas.up(Double(tiles) / box)))) }
             rows.append(row(L("Floor area"), show.area(net)))
             rows.append(row(L("With waste"), show.area(area)))
             if let p = positive(v.num("price")) { rows.append(costRow((v.metric ? area * Metric.m2PerSqFt : area) * p)) }
@@ -589,7 +594,7 @@ enum Catalog {
             }
             let gallons = Formulas.paintGallons(areaSqFt: area, coats: coats, coveragePerGallon: coverage)
             return [
-                row(L("Gallons to buy"), whole(Formulas.up(gallons))),
+                buy(L("Gallons to buy"), whole(Formulas.up(gallons))),
                 row(L("Exact amount"), Fmt.num(gallons, 2) + " gal"),
                 row(L("Paintable area"), Show(v).area(area, 0)),
             ]

@@ -35,9 +35,22 @@ struct CalculatorScreen: View {
             VStack(spacing: 14) {
                 if !model.isEmpty {
                     ModelView(parts: model, startYaw: Model3D.startYaw(for: calc.id), snapshotter: snapshotter)
-                        .frame(height: 170)
+                        .frame(height: 190)
                         .frame(maxWidth: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: Theme.R.lg, style: .continuous))
+                        // the dimensions the model is drawn from, so the picture can be checked
+                        .overlay(alignment: .bottomLeading) {
+                            let dims = dimensionText()
+                            if !dims.isEmpty {
+                                Text(dims)
+                                    .font(Theme.F.number(15)).foregroundStyle(Theme.onSlab)
+                                    .lineLimit(1).minimumScaleFactor(0.7)
+                                    .padding(.horizontal, Theme.S.md).padding(.vertical, 6)
+                                    .background(Color(UIColor(hex: 0x1F2731)).opacity(0.92), in: Capsule())
+                                    .padding(Theme.S.md)
+                                    .accessibilityIdentifier("calc.dims")
+                            }
+                        }
                 }
                 VStack(spacing: 0) {
                     ForEach(Array(visibleFields.enumerated()), id: \.element.id) { i, field in
@@ -48,13 +61,15 @@ struct CalculatorScreen: View {
                 .card()
 
                 if rows.count > 1 {
+                    Text(L("Breakdown")).sectionHeader().padding(.top, Theme.S.xs)
                     VStack(spacing: 0) {
                         ForEach(Array(rows.dropFirst().enumerated()), id: \.element.id) { i, r in
                             if i > 0 { Divider().padding(.leading, 14) }
                             HStack {
-                                Text(r.label).foregroundStyle(Theme.dim)
+                                Text(r.label).font(Theme.F.body).foregroundStyle(Theme.textMuted)
                                 Spacer()
-                                Text(r.value).fontWeight(.semibold).monospacedDigit()
+                                Text(r.value).font(Theme.F.number(18))
+                                    .foregroundStyle(r.isCost == true ? Theme.accent : Theme.text)
                             }
                             .padding(.horizontal, 14).padding(.vertical, 12)
                             .accessibilityElement(children: .combine)
@@ -101,17 +116,25 @@ struct CalculatorScreen: View {
                     }
                 }
 
-                Text(L(calc.note(metric: metric)))
-                    .font(.footnote).foregroundStyle(Theme.dim)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 4)
+                // How the figures are worked out: open by default, so it is never hidden
+                VStack(alignment: .leading, spacing: Theme.S.sm) {
+                    Label(L("How it's worked out"), systemImage: "function")
+                        .font(Theme.F.label).foregroundStyle(Theme.text)
+                    Text(L(calc.note(metric: metric)))
+                        .font(.system(size: 15)).foregroundStyle(Theme.textMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(Theme.S.lg)
+                .card()
+                .accessibilityElement(children: .combine)
             }
             .padding(.horizontal, 16).padding(.bottom, 16).padding(.top, 6)
         }
         .scrollDismissesKeyboard(.interactively)
         // Pinned, not scrolled: the answer stays on screen while the keyboard covers the lower fields.
         .safeAreaInset(edge: .top, spacing: 0) {
-            headline(rows.first)
+            headline(rows)
                 .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 8)
                 .background(Theme.page)
         }
@@ -145,19 +168,71 @@ struct CalculatorScreen: View {
         .onDisappear { if showedResult { AdService.shared.calculationFinished() } }
     }
 
-    private func headline(_ row: ResultRow?) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+    /// The answer panel, pinned above the form: the main result in display type, then the
+    /// figures people buy from (the next quantity and the cost), so nothing that matters is
+    /// below the fold while typing.
+    private func headline(_ rows: [ResultRow]) -> some View {
+        let row = rows.first
+        // While typing, the panel shrinks to the answer alone so it never covers the field
+        // being edited; the figures come back when the keyboard closes.
+        let compact = focus != nil
+        return VStack(alignment: .leading, spacing: compact ? 2 : Theme.S.sm) {
             Text(row?.label ?? L(calc.subtitle(metric: metric)))
-                .font(.subheadline.weight(.medium)).foregroundStyle(.white.opacity(0.7))
+                .font(Theme.F.label).foregroundStyle(Theme.onSlabMuted)
             Text(row?.value ?? L("Enter dimensions"))
-                .font(.system(size: row == nil ? 22 : 38, weight: .bold, design: .rounded))
-                .monospacedDigit().minimumScaleFactor(0.5).lineLimit(1)
-                .foregroundStyle(row == nil ? .white.opacity(0.55) : .white)
+                .font(row == nil ? Theme.F.headline : (compact ? Theme.F.number(34) : Theme.F.display))
+                .minimumScaleFactor(0.45).lineLimit(1)
+                .foregroundStyle(row == nil ? Theme.onSlabMuted : Theme.onSlab)
+                .contentTransition(.numericText())
+                .animation(.snappy, value: row?.value)
                 .accessibilityIdentifier("calc.primary")
+            let keys = keyFigures(rows)
+            if !keys.isEmpty && !compact {
+                HStack(spacing: Theme.S.sm) {
+                    ForEach(keys) { k in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(k.value).font(Theme.F.number(20))
+                                .foregroundStyle(k.isCost == true ? Theme.slabAccent : Theme.onSlab)
+                                .lineLimit(1).minimumScaleFactor(0.6)
+                                .contentTransition(.numericText())
+                            Text(k.label).font(Theme.F.caption).foregroundStyle(Theme.onSlabMuted).lineLimit(1)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, Theme.S.md).padding(.vertical, Theme.S.sm)
+                        // solid, so the panel's grid never runs behind a number
+                        .background(Color(UIColor(hex: 0x1F2731)), in: RoundedRectangle(cornerRadius: Theme.R.sm, style: .continuous))
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("calc.key")
+                    }
+                }
+            }
         }
-        .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading)
-        .padding(.horizontal, 16).padding(.vertical, 12)
-        .background(Theme.slab, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Theme.S.lg).padding(.vertical, compact ? Theme.S.sm : Theme.S.lg)
+        .slabPanel()
+        .animation(.snappy(duration: 0.25), value: compact)
+    }
+
+    /// Up to two figures for the panel: what to buy (bags, sheets, studs…) and the cost when
+    /// priced; otherwise the next figures in the breakdown.
+    private func keyFigures(_ rows: [ResultRow]) -> [ResultRow] {
+        let rest = Array(rows.dropFirst())
+        var out: [ResultRow] = []
+        if let b = rest.first(where: { $0.isBuy == true }) { out.append(b) }
+        if let c = rest.first(where: { $0.isCost == true }) { out.append(c) }
+        for r in rest where out.count < 2 && !out.contains(r) && r.isCost != true { out.append(r) }
+        return out
+    }
+
+    /// "24' × 12' × 4\"" from the length fields as entered (metres in metric).
+    private func dimensionText() -> String {
+        filledInputs().filter { input in
+            visibleFields.contains { f in
+                guard L(f.label(metric: metric)) == input.label else { return false }
+                switch f.kind { case .feetInches, .inches: return true; default: return false }
+            }
+        }
+        .map(\.text).prefix(3).joined(separator: " × ")
     }
 
     private func isInchesField(_ key: String) -> Bool {
@@ -233,7 +308,7 @@ private struct FieldRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Text(label).foregroundStyle(Theme.ink)
+            Text(label).font(Theme.F.body).foregroundStyle(Theme.text)
             Spacer(minLength: 8)
             switch field.kind {
             case .feetInches:
@@ -266,7 +341,7 @@ private struct FieldRow: View {
             }
         }
         .padding(.horizontal, 14)
-        .frame(minHeight: 52)
+        .frame(minHeight: 60)
     }
 
     private func box(_ key: String, unit: String?, width: CGFloat, pad: UIKeyboardType) -> some View {
@@ -274,14 +349,17 @@ private struct FieldRow: View {
             TextField("0", text: Binding(get: { raw[key] ?? "" }, set: { raw[key] = $0 }))
                 .keyboardType(pad)
                 .multilineTextAlignment(.trailing)
-                .font(.body.weight(.semibold)).monospacedDigit()
+                .font(Theme.F.number(19))
                 .focused(focus, equals: key)
-                .padding(.horizontal, 8)
-                .frame(width: width, height: 36)
-                .background(Theme.field, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .padding(.horizontal, 10)
+                .frame(width: width, height: Theme.fieldHeight)
+                .background(Theme.field, in: RoundedRectangle(cornerRadius: Theme.R.sm, style: .continuous))
+                // the box being typed in is unmistakable, even in sunlight
+                .overlay(RoundedRectangle(cornerRadius: Theme.R.sm, style: .continuous)
+                    .stroke(focus.wrappedValue == key ? Theme.accent : .clear, lineWidth: 2))
                 .accessibilityIdentifier("field.\(key)")
                 .accessibilityLabel(unit.map { "\(label), \($0)" } ?? label)
-            if let unit, !unit.isEmpty { Text(unit).font(.footnote).foregroundStyle(Theme.dim).fixedSize() }
+            if let unit, !unit.isEmpty { Text(unit).font(Theme.F.label).foregroundStyle(Theme.textMuted).fixedSize() }
         }
     }
 }

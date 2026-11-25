@@ -232,3 +232,11 @@
 "Saved" = "Enregistré";
 "block" = "parpaing";
 "board ft" = "pied-planche";
+
+"Breakdown" = "Détail";
+"Concrete & Site" = "Béton et terrain";
+"Framing" = "Charpente et ossature";
+"Roof & Interior" = "Toiture et intérieur";
+"Tools" = "Outils";
+"Recent" = "Récents";
+"How it's worked out" = "Comment c'est calculé";

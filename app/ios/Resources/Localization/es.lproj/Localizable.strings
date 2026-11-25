@@ -231,3 +231,11 @@
 "Saved" = "Guardado";
 "block" = "bloque";
 "board ft" = "pie tablar";
+
+"Breakdown" = "Desglose";
+"Concrete & Site" = "Hormigón y terreno";
+"Framing" = "Estructura de madera";
+"Roof & Interior" = "Tejado e interior";
+"Tools" = "Herramientas";
+"Recent" = "Recientes";
+"How it's worked out" = "Cómo se calcula";

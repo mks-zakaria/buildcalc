@@ -231,3 +231,11 @@
 "Saved" = "Bewaard";
 "block" = "blok";
 "board ft" = "board ft";
+
+"Breakdown" = "Specificatie";
+"Concrete & Site" = "Beton & terrein";
+"Framing" = "Houtbouw";
+"Roof & Interior" = "Dak & interieur";
+"Tools" = "Hulpmiddelen";
+"Recent" = "Recent";
+"How it's worked out" = "Zo wordt het berekend";
