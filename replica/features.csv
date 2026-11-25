@@ -1,0 +1,46 @@
+feature,area,priority,original,clone,notes
+Rectangular slab / footing / poured wall volume,concrete,must,yes,yes,CCP has three separate calculators; ours is one shape with length × width × thickness
+Circular slab,concrete,must,yes,yes,Round slab shape in Concrete
+Circular column / post holes,concrete,must,yes,yes,quantity field covers several columns
+Concrete steps,concrete,should,yes,yes,Steps shape in Concrete (solid steps; no separate platform depth)
+Bags of pre-mix (40/60/80 lb),concrete,must,yes,yes,
+Price per cubic yard → cost,concrete,must,yes,yes,
+Rebar grid for a slab,concrete,should,yes,yes,Rebar calculator
+Wire mesh sheets/rolls,concrete,could,yes,no,CCP S06
+Block wall (CMU count),masonry,must,yes,yes,Block Wall calculator
+Block fill and mortar,masonry,should,yes,partial,mortar bags for standard block only; no block fill
+Gravel / sand / soil / mulch volume and tons,landscape,must,yes,yes,
+Asphalt tonnage,landscape,should,yes,yes,Asphalt material in Gravel & Mulch
+Pavers,landscape,should,yes,partial,count via Tile & Pavers; base material figured separately
+Retaining wall,landscape,could,yes,no,Landscaping Calculator Plus
+Sod and grass seed,landscape,could,yes,no,Landscaping Calculator Plus
+Drywall sheets (4x8 4x10 4x12),interior,must,yes,yes,ours adds screws tape compound
+Paint gallons,interior,must,yes,yes,Material Estimator
+Tile / flooring count and boxes,interior,must,yes,yes,Material Estimator
+Roofing squares and bundles from pitch,roofing,must,yes,yes,
+Rafter length from pitch + run (right-angle solver),framing,must,yes,yes,"Rafters calculator: length, rise, run, plumb and level cut"
+Hip / valley / jack rafters and cut angles,framing,could,yes,no,CMP
+Stair layout (risers treads stringer),framing,must,yes,yes,CMP also has stairwell opening and headroom
+Studs on-center,framing,must,yes,yes,
+Board feet and lumber cost,framing,must,yes,yes,
+Deck boards / fence materials,framing,could,yes,no,Material Estimator
+Feet-inch-fraction arithmetic,calculator,must,yes,yes,
+Area and volume from typed dimensions,calculator,must,yes,yes,ours: length × length in the keypad
+Fractions down to 1/64,calculator,could,yes,partial,"1/8, 1/16 or 1/32, chosen in Settings"
+Unit converter (ft-in ↔ decimal ft / in / yd / m / cm / mm),calculator,must,yes,yes,"Convert: length, area, volume"
+Metric input and results,units,should,yes,partial,conversion only; calculators take feet and inches
+Circle / arc calculations,calculator,could,yes,no,CMP
+Trigonometry keys,calculator,could,yes,no,CMP
+Memory store / recall keys,calculator,could,yes,no,CMP
+Paperless tape of the session,calculator,must,yes,yes,
+Saved calculations / saved tapes,history,must,yes,yes,CCP has none (its one review complaint); CMP has Saved Tapes
+Reopen a saved calculation with its inputs,history,should,no,yes,ours only
+Share a result as text,history,should,no,yes,ours only
+Results update while typing (no Calculate button),ux,should,no,yes,CCP needs a Calculate tap
+Live 3D preview of the shape,ux,could,no,yes,ours only
+Settings / preferences,settings,should,yes,yes,"Settings: fraction precision, remembered"
+Built-in help / how each result is worked out,help,should,yes,partial,CMP training guide; ours has a note under each calculator
+Free without subscription,pricing,must,partial,yes,CCP free with ads; CMP 14-day trial then subscription
+CMP licensed engine and Construction Master trademark,brand,could,yes,skip,theirs: not cloned
+Works with no signal,ux,must,no,yes,from reviews: CMP refuses to open offline
+Fraction precision is remembered,settings,should,no,yes,from reviews: CMP resets settings

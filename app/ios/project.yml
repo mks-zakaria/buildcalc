@@ -1,0 +1,85 @@
+name: BuildCalc
+options:
+  bundleIdPrefix: com.zakaria
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+
+packages:
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads
+    from: "12.0.0"
+
+targets:
+  BuildCalc:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources/Assets.xcassets
+      - path: Resources/PrivacyInfo.xcprivacy
+      - path: Resources/Localization
+    dependencies:
+      - package: GoogleMobileAds
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: "Build Calc"       # working name, to be replaced by the real brand
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, fr, de, es, it, pt, nl, pl, ar]
+        ITSAppUsesNonExemptEncryption: false
+        # Google's demo App ID. Replace with this app's own AdMob App ID before any release build.
+        GADApplicationIdentifier: ca-app-pub-3940256099942544~1458002511
+        # Concrete purpose, matches what the app does (APP-STORE-REVIEW.md ⛔1)
+        NSUserTrackingUsageDescription: "This identifier is used to show you more relevant ads. The app works fully whether you allow it or not."
+        # Only reached from the share sheet's own "Save Image" button, for a result card.
+        NSPhotoLibraryAddUsageDescription: "Saves the result card you chose to share into your photo library."
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+    scheme:
+      testTargets:
+        - BuildCalcTests
+        - BuildCalcUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zakaria.buildcalc
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        DEVELOPMENT_TEAM: "JF83ACY9N9"
+        CODE_SIGN_STYLE: Automatic
+        # ⛔ APP-STORE-REVIEW.md §3: device family on the TARGET, not the project
+        TARGETED_DEVICE_FAMILY: "1"
+
+  BuildCalcTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: BuildCalc
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zakaria.buildcalc.tests
+        DEVELOPMENT_TEAM: "JF83ACY9N9"
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+
+  BuildCalcUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: BuildCalc
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zakaria.buildcalc.uitests
+        DEVELOPMENT_TEAM: "JF83ACY9N9"
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        TEST_TARGET_NAME: BuildCalc
