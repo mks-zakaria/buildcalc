@@ -1,0 +1,1187 @@
+{
+ "us": {
+  "material": [
+   "material estimator",
+   "material calculator"
+  ],
+  "optimizer": [],
+  "cubic": [
+   "cubic yard calculator"
+  ],
+  "yard": [
+   "yard measure"
+  ],
+  "roofing": [
+   "roofing calculator",
+   "roofing estimator",
+   "roofing app for contractors",
+   "ridgekit roofing calculator"
+  ],
+  "tile": [],
+  "paint": [],
+  "asphalt": [
+   "asphalt calculator"
+  ],
+  "block": [],
+  "fraction": [
+   "fraction calculator",
+   "fractions calculator free",
+   "fractions calculator plus",
+   "fraction calculator plus #1"
+  ],
+  "shingle": [
+   "roof shingle calculator pro",
+   "shingle: roofing estimate app",
+   "shinglekit: roofing calculator",
+   "asphalt shingles inspection ap",
+   "master shingler: roofing game"
+  ],
+  "contractor": [
+   "contractor calculator",
+   "contractor estimate & invoice"
+  ],
+  "tape": [
+   "tape measure app free",
+   "tape measure",
+   "tape measure calculator"
+  ],
+  "foot": []
+ },
+ "fr": {
+  "calculatrice": [],
+  "chantier": [
+   "joistly: calculatrice chantier"
+  ],
+  "batiment": [
+   "calcul du batiment"
+  ],
+  "calculateur": [],
+  "débit": [
+   "cutplan : débit & découpe bois",
+   "calcul de débit de perfusion",
+   "calculateur de débit"
+  ],
+  "calepinage": [
+   "calepinage carrelage",
+   "calepinage solaire toiture",
+   "seamline: calepinage carrelage"
+  ],
+  "bois": [],
+  "placo": [
+   "calculadora placo"
+  ],
+  "peinture": [],
+  "limon": [],
+  "chevron": [],
+  "metre": [],
+  "béton": [
+   "calcul béton : dalle et poteau",
+   "béton élite de la calculatrice",
+   "calcul béton & ciment",
+   "calcul béton & construction",
+   "calcul béton & escalier",
+   "calcul béton & sacs",
+   "calcul béton & verges³",
+   "calcul béton - calculatrice"
+  ],
+  "beton": [
+   "calcul beton"
+  ],
+  "escalier": [
+   "calculateur escalier",
+   "calcul escalier 3d",
+   "calcul escalier",
+   "calcul béton & escalier",
+   "calcul charpente & escaliers",
+   "calcul escalier & limon"
+  ],
+  "escaliers": [
+   "calcul charpente & escaliers",
+   "redx escaliers 3d -calculateur"
+  ],
+  "toiture": [
+   "calcul toiture",
+   "calcul toiture & charpente",
+   "calculateur de toiture",
+   "calculateur de toiture, coût",
+   "calepinage solaire toiture",
+   "clinometer+ pente & toiture"
+  ],
+  "charpente": [
+   "calcul charpente & escaliers",
+   "calcul toiture & charpente",
+   "holzbau2.0 – charpente calc",
+   "redx toit - calcul charpente"
+  ],
+  "plaque de plâtre": [
+   "calcul béton, plaque de plâtre"
+  ],
+  "carrelage": [
+   "calcul carrelage : sol et mur",
+   "calepinage carrelage",
+   "calculatrice carrelage sol mur",
+   "carrelio : calcul de carrelage",
+   "seamline: calepinage carrelage"
+  ],
+  "parpaing": [],
+  "brique": [],
+  "dalle": [
+   "calcul béton : dalle et poteau"
+  ],
+  "chape": [],
+  "gravier": [
+   "calcul gravier & gravillon",
+   "calculateur de gravier et coût"
+  ],
+  "métré": [
+   "métré peinture & papier peint",
+   "btp calc : devis & métré",
+   "calcul btp — calculs & métrés",
+   "measureall métrés pdf",
+   "metrava: métré & devis",
+   "toisé - métré peinture"
+  ],
+  "devis": [],
+  "artisan": [
+   "mamou pro : artisans du btp"
+  ],
+  "maçon": [],
+  "maçonnerie": [],
+  "menuisier": [
+   "calcul bois - menuisier pro"
+  ],
+  "menuiserie": [
+   "plans de menuiserie & découpe",
+   "calculateur de menuiserie"
+  ],
+  "plinthe": [],
+  "terrasse": [],
+  "découpe": [
+   "cutplan : débit & découpe bois",
+   "plans de menuiserie & découpe"
+  ],
+  "pente": [
+   "calcul pente",
+   "clinomètre+ pente"
+  ],
+  "rampant": [],
+  "volume": [],
+  "surface": [
+   "calcul de surface"
+  ],
+  "m3": [],
+  "calcul": [],
+  "bricolage": [],
+  "travaux": [
+   "renomate: travaux & rénovation"
+  ],
+  "renovation": [
+   "roomcost: renovation estimate"
+  ],
+  "rénovation": [
+   "renomate: travaux & rénovation"
+  ],
+  "isolation": [],
+  "enduit": [],
+  "ciment": [
+   "calcul béton & ciment",
+   "calculateur béton - ciment",
+   "calculateur béton et ciment"
+  ],
+  "mortier": [],
+  "ferraillage": [],
+  "dosage": [
+   "dosage calculations made easy",
+   "calcul ratio dosage café poids",
+   "calculateur béton & dosage",
+   "derma dosage calculator",
+   "dosatron : calcul de dosages"
+  ],
+  "conversion": [
+   "conversion devise"
+  ],
+  "pouce": [
+   "pouces centimètre",
+   "pouces en centimètres"
+  ]
+ },
+ "es": {
+  "construccion": [],
+  "construcción": [],
+  "despiece": [
+   "carpintería: planos y despiece",
+   "despiece carpintería: cutlist",
+   "despiece de tableros y madera",
+   "plyplan: despiece y corte",
+   "sawgrid: despiece y corte",
+   "seamline: despiece de baldosas"
+  ],
+  "azulejos": [
+   "calculadora de azulejos: cajas",
+   "azulejos y ladrillos"
+  ],
+  "pladur": [],
+  "madera": [
+   "timber drop: bloques de madera"
+  ],
+  "carpintería": [
+   "carpintería: planos y despiece",
+   "calculadora de carpintería",
+   "despiece carpintería: cutlist",
+   "roof guide - calc carpintería",
+   "woodcalc: carpintería"
+  ],
+  "pintura": [],
+  "materiales": [
+   "brickcalc – estima materiales",
+   "brickr - materiales de obra",
+   "buildcalc: materiales y costes",
+   "calculadora de materiales",
+   "cas hormigones y materiales",
+   "cuts! lista corte materiales",
+   "ruma: reformas y materiales"
+  ],
+  "albañil": [],
+  "m3": [],
+  "hormigón": [
+   "calculadora de hormigón: m3",
+   "calculadora & hormigón",
+   "calculadora de hormigón - pour",
+   "calculadora de hormigón plus",
+   "calculadora de hormigón pro",
+   "calculadora de hormigón y obra",
+   "calculadora de hormigón, coste",
+   "calculadora de hormigón-lite"
+  ],
+  "hormigon": [],
+  "cemento": [],
+  "escalera": [
+   "calculadora de escaleras"
+  ],
+  "escaleras": [
+   "calculadora de escaleras",
+   "calculadora de escaleras: kerf",
+   "calculadora escaleras 3d",
+   "calculadora escaleras pro"
+  ],
+  "tejado": [
+   "calculadora de tejado, techo",
+   "raftio: calculadora de tejado",
+   "rooflens: calcular tejados"
+  ],
+  "cubierta": [],
+  "azulejo": [
+   "calculadora de azulejos: cajas",
+   "azulejos y ladrillos"
+  ],
+  "baldosa": [
+   "calculadora azulejos baldosas",
+   "seamline: despiece de baldosas"
+  ],
+  "ladrillo": [
+   "ladrillo de madera de verano",
+   "ladrillos del bloque lógica",
+   "ladrillo bloque puzzle 2020"
+  ],
+  "bloque": [],
+  "grava": [],
+  "corte": [],
+  "obra": [
+   "presupuestos de obra",
+   "joistly: calculadora de obra"
+  ],
+  "reforma": [],
+  "presupuesto": [
+   "presupuestos de obra"
+  ],
+  "mortero": [],
+  "solera": [],
+  "metro cubico": [],
+  "superficie": [
+   "calculadora de superficies",
+   "calcular el área de superficie",
+   "calcular superficie cilindro"
+  ],
+  "volumen": [],
+  "carpintero": [
+   "carpintero app - calculadora",
+   "techo carpintero - viga calc"
+  ],
+  "calculadora": [],
+  "calculo": [],
+  "bricolaje": [],
+  "pies": [],
+  "pulgadas": [
+   "pulgadas, pies, yardas y millas conversor"
+  ]
+ },
+ "it": {
+  "calcolo": [
+   "calcolo codice fiscale"
+  ],
+  "edile": [
+   "calcolatrice edile: ingegneria"
+  ],
+  "cantiere": [],
+  "piastrelle": [
+   "calcolo piastrelle: scatole",
+   "calcolo piastrelle pavimento"
+  ],
+  "cartongesso": [
+   "calcolo cartongesso"
+  ],
+  "legno": [
+   "falegnameria: progetti legno",
+   "timber drop: blocchi di legno"
+  ],
+  "travi": [],
+  "pittura": [],
+  "ghiaia": [
+   "calcolatore ghiaia e costi",
+   "calcolo ghiaia e pietrisco"
+  ],
+  "mattoni": [
+   "balls: rompi mattoni e blocchi"
+  ],
+  "muratura": [],
+  "preventivi": [],
+  "calcestruzzo": [
+   "calcolo calcestruzzo: volume",
+   "calcolatore calcestruzzo",
+   "calcolatore di calcestruzzo",
+   "calcolatrice calcestruzzo-lite",
+   "calcolo calcestruzzo",
+   "calcolo calcestruzzo - pour",
+   "calcolo calcestruzzo cemento",
+   "calcolo calcestruzzo e cemento",
+   "calcolo calcestruzzo e costo"
+  ],
+  "cemento": [
+   "calcolatrice edile: cemento",
+   "calcolo calcestruzzo cemento",
+   "calcolo calcestruzzo e cemento"
+  ],
+  "scale": [],
+  "scala": [],
+  "tetto": [
+   "tetto falegname - trave calc",
+   "calcolatore del tetto: roofing",
+   "calcolo scale e tetto: kerf"
+  ],
+  "vernice": [],
+  "blocchi": [
+   "timber drop: blocchi di legno"
+  ],
+  "taglio": [],
+  "edilizia": [
+   "build24: calcolatrice edilizia",
+   "calcolatrice edilizia pro"
+  ],
+  "muratore": [],
+  "preventivo": [
+   "preventivo edile",
+   "preventivok: preventivi pdf",
+   "preventivook - preventivi ai"
+  ],
+  "computo metrico": [
+   "computo metrico: calcestruzzo"
+  ],
+  "materiali": [
+   "materiality calculator",
+   "brickcalc – stima materiali",
+   "buildcalc: materiali e computo",
+   "calcolatrice edile materiali",
+   "casacalcolatore: materiali",
+   "cuts! lista taglio materiali",
+   "fixcalc: calcolo materiali",
+   "giardiniere: calcolo materiali"
+  ],
+  "massetto": [],
+  "pavimento": [
+   "calcolatore di pavimento"
+  ],
+  "metri cubi": [
+   "calcolo volume: metri cubi"
+  ],
+  "superficie": [
+   "calcolatore area superficie",
+   "calcolatore della superficie",
+   "calcular superficie cilindro"
+  ],
+  "volume": [],
+  "falegname": [
+   "falegnameria: progetti legno",
+   "calcolatore falegnameria",
+   "tetto falegname - trave calc",
+   "woodmade: falegnameria e legno"
+  ],
+  "calcolatrice": [
+   "calcolatrice edile: ingegneria"
+  ],
+  "fai da te": [],
+  "ristrutturazione": [],
+  "pollici": [
+   "calcolo piedi pollici taglio"
+  ]
+ },
+ "nl": {
+  "bouwrekenaar": [
+   "bouwrekenaar: beton, gipsplaat"
+  ],
+  "betoncalculator": [
+   "betoncalculator - betonvolume",
+   "betoncalculator & cement"
+  ],
+  "berekenen": [],
+  "gipsplaat": [
+   "bouwrekenaar: beton, gipsplaat"
+  ],
+  "tegels": [
+   "tegels en bakstenen schatter",
+   "bouwcalculator: beton & tegels"
+  ],
+  "verf": [],
+  "zaaglijst": [
+   "kesvo: zaagplan & zaaglijst",
+   "zaaglijst optimizer hout plaat",
+   "cuts! materiaal zaaglijst",
+   "sawgrid: zaagplan & zaaglijst",
+   "trapberekening & zaaglijst",
+   "zaagplan & zaaglijst: cutlist"
+  ],
+  "hout": [],
+  "dakhelling": [],
+  "spanten": [
+   "redx dak - spanten calculator"
+  ],
+  "klus": [],
+  "beton": [
+   "beton rekenmachine - lite",
+   "betoncalculator - betonvolume",
+   "beton fundering calculator",
+   "betoncalculator & cement"
+  ],
+  "trap": [],
+  "trappen": [
+   "redx trappen - 3d rekenmachine"
+  ],
+  "dak": [],
+  "gipsplaten": [],
+  "tegel": [
+   "eurocol tegelklus app"
+  ],
+  "stenen": [
+   "stenen & centen – bouwbudget"
+  ],
+  "bakstenen": [
+   "tegels en bakstenen schatter"
+  ],
+  "grind": [],
+  "zaagplan": [
+   "kesvo: zaagplan & zaaglijst",
+   "zaagplan & zaaglijst: cutlist",
+   "zaagplan hout optimaliseren",
+   "benchwise: zaagplan hout"
+  ],
+  "bouw": [],
+  "bouwen": [],
+  "klussen": [
+   "renostack: verbouwing, klussen"
+  ],
+  "verbouwen": [],
+  "aannemer": [],
+  "timmerman": [
+   "dak timmerman - dakspar calc"
+  ],
+  "materiaal": [
+   "brickcalc – materiaal est.",
+   "cuts! materiaal zaaglijst"
+  ],
+  "calculator": [],
+  "rekenmachine": [],
+  "m3": [],
+  "oppervlakte": [
+   "oppervlakte berekenen, vormen",
+   "oppervlakte calculator: 3d",
+   "oppervlakte calculator"
+  ],
+  "inhoud": [],
+  "vloer": [
+   "m2 berekenen: kamer & vloer"
+  ],
+  "isolatie": [],
+  "cement": [
+   "betoncalculator & cement",
+   "concrete & cement calculator"
+  ]
+ },
+ "pl": {
+  "betonu": [],
+  "płytki": [],
+  "farba": [],
+  "płyty": [],
+  "karton": [],
+  "gips": [],
+  "drewno": [],
+  "więźba": [],
+  "krokwie": [],
+  "materiały": [],
+  "budowa": [],
+  "stolarz": [
+   "stolarz calc"
+  ],
+  "ciesielski": [
+   "kalkulator ciesielski",
+   "kalkulator ciesielski ozga 2",
+   "kalkulator ciesielski ozga 3",
+   "kalkulator ciesielski."
+  ],
+  "beton": [],
+  "schody": [],
+  "dach": [],
+  "cegła": [],
+  "cegły": [],
+  "pustak": [],
+  "pustaki": [],
+  "żwir": [],
+  "rozkrój": [],
+  "budowlany": [
+   "kalkulator budowlany: inżynier",
+   "kalkulator budowlany",
+   "inspektopro przegląd budowlany"
+  ],
+  "budowlane": [],
+  "remont": [
+   "roomcost: kosztorys remontu",
+   "tynko: remont i budowa domu"
+  ],
+  "kosztorys": [
+   "roomcost: kosztorys remontu"
+  ],
+  "majster": [],
+  "murarz": [],
+  "cieśla": [],
+  "kalkulator": [
+   "kalkulator ciesielski"
+  ],
+  "m3": [],
+  "powierzchnia": [],
+  "objętość": [],
+  "posadzka": [],
+  "wylewka": [],
+  "cement": [
+   "concrete & cement calculator",
+   "concrete calculator - cement"
+  ],
+  "zaprawa": [],
+  "tynk": [
+   "tynko: remont i budowa domu"
+  ]
+ },
+ "sa": {
+  "مقاول": [
+   "قدة: حسابات مقاولات وتشطيبات"
+  ],
+  "مقاولات": [
+   "قدة: حسابات مقاولات وتشطيبات"
+  ],
+  "حاسبه": [],
+  "خرسانه": [],
+  "درج": [],
+  "دهان": [],
+  "حديد": [
+   "المعاصرون حديد واسمنت"
+  ],
+  "تسليح": [],
+  "بلوك": [],
+  "طوب": [],
+  "جبس": [],
+  "بورد": [],
+  "نجارة": [],
+  "اخشاب": [],
+  "مواد": [
+   "مواد البناء",
+   "مواد بناء",
+   "abn - مواد البناء",
+   "بناء - مواد البناء",
+   "شركة السلطان | مواد بناء"
+  ],
+  "بناء": [],
+  "construction": [
+   "construction calculator a1"
+  ],
+  "خرسانة": [],
+  "حاسبة": [],
+  "البناء": [
+   "حاسبة البناء والهندسة المدنية",
+   "حاسبة البناء",
+   "مواد البناء"
+  ],
+  "مواد البناء": [
+   "بناء - مواد البناء"
+  ],
+  "حديد تسليح": [],
+  "دهانات": [],
+  "بلاط": [],
+  "سيراميك": [],
+  "رخام": [],
+  "سلالم": [],
+  "نجار": [],
+  "خشب": [],
+  "كميات": [],
+  "حساب الكميات": [],
+  "اسمنت": [],
+  "أسمنت": [],
+  "لياسة": [],
+  "عظم": [],
+  "تشطيب": [],
+  "متر مكعب": [],
+  "مساحة": [],
+  "حاسبة مقاولات": [],
+  "concrete": [
+   "concrete calculator - pourwise",
+   "concrete calculator: bags+cost",
+   "concrete calculator: slab pour",
+   "pourmate: concrete calculator",
+   "square footage & concrete calc",
+   "concrete and agg calculator",
+   "concrete calculator estimator"
+  ]
+ },
+ "au": {
+  "rafter": [
+   "roof pitch: squares & rafters",
+   "rafter calculator easy",
+   "rafter length calculator: kerf",
+   "rafterly: rafter calculator"
+  ],
+  "roofing": [
+   "ridgekit roofing calculator",
+   "roofing calculator pro",
+   "roofingcalculator.org",
+   "roofing rafter calculator"
+  ],
+  "pitch": [
+   "pitch pro tuner & metronome"
+  ],
+  "cut": [],
+  "list": [],
+  "optimiser": [
+   "cut list optimiser",
+   "cut list optimiser - boardcut",
+   "cut list optimiser: sawkit",
+   "cut list optimiser: timber",
+   "cutbench: cut list optimiser"
+  ],
+  "plasterboard": [],
+  "brick": [],
+  "block": [],
+  "tile": [],
+  "paint": [],
+  "gravel": [
+   "gravel calculator plus",
+   "gravel calculator - calc",
+   "gravel calculator: estimator",
+   "gravel calculator - calcon",
+   "gravel calculator & cost"
+  ],
+  "builder": [],
+  "carpenter": [
+   "pocketchippy: carpenter calc",
+   "carpenter calculator+",
+   "carpenter tools - calculator",
+   "carpentercalc",
+   "carpenter's calculator"
+  ],
+  "gyprock": [],
+  "bricks": [],
+  "concrete": [
+   "concrete calculator",
+   "concrete calculator - pourwise",
+   "concrete calculator: bags+cost",
+   "concrete calculator: slab pour"
+  ],
+  "timber": [
+   "timber block puzzle",
+   "timber drop: falling blocks"
+  ],
+  "decking": [
+   "decking calculator, material",
+   "decking calculator pro"
+  ],
+  "stairs": [
+   "stairs: stair calculator",
+   "stairsmeasure"
+  ],
+  "roof": [
+   "roof pitch finder",
+   "roof calculator",
+   "roof pitch",
+   "roof pitch calculator",
+   "roof measure",
+   "roof tile supermarket"
+  ],
+  "tiles": [
+   "tiles match: tile puzzle"
+  ],
+  "pavers": [],
+  "landscaping": [
+   "landscaping calculator plus",
+   "landscaping helper: calculator",
+   "landscaping calculator plus+",
+   "landscaping & soil calculator",
+   "landscaping calculator."
+  ],
+  "builders": [
+   "builderscalcsroof",
+   "builderscalcspro",
+   "builderscrack: find a tradie"
+  ],
+  "tradie": [],
+  "framing": [
+   "picture framing batch planner",
+   "framing calculator pro",
+   "framingham calc - heart age",
+   "framing & carpenter calculator",
+   "birdsmouth: framing calculator",
+   "buildercalc: deck, framing"
+  ],
+  "cut list": [
+   "cut list optimiser",
+   "cutshelf: cut list optimizer",
+   "cutplan: plywood cut list"
+  ],
+  "estimator": [
+   "sammy ai estimator for tradies",
+   "estimator calculator",
+   "estimator - the calculator"
+  ],
+  "sleepers": [],
+  "retaining wall": [
+   "cantilever retaining wall"
+  ],
+  "fencing": [],
+  "metric": []
+ },
+ "gb": {
+  "rafter": [
+   "roofing rafter calculator",
+   "roof pitch: squares & rafters"
+  ],
+  "roofing": [
+   "roofing calculator",
+   "roofing rafter calculator",
+   "ridgekit roofing calculator",
+   "essential roofing calculator"
+  ],
+  "pitch": [],
+  "cut": [],
+  "list": [],
+  "optimiser": [
+   "cut list optimiser - truepanel",
+   "cut list optimiser",
+   "cut list optimiser & planner",
+   "cut list optimiser - boardcut",
+   "cut list optimiser: sawkit",
+   "cut list optimiser: timber"
+  ],
+  "plasterboard": [],
+  "brick": [],
+  "block": [],
+  "tile": [],
+  "paint": [],
+  "gravel": [
+   "gravel calculator plus",
+   "gravel calculator - calc",
+   "gravel calculator - calcon"
+  ],
+  "builder": [],
+  "carpenter": [
+   "carpenter calculator+"
+  ],
+  "bricks": [],
+  "concrete": [
+   "concrete calculator",
+   "concrete calculator - pourwise",
+   "concrete calculator: bags+cost",
+   "concrete calculator: slab pour",
+   "pourmate: concrete calculator",
+   "square footage & concrete calc",
+   "concrete and agg calculator"
+  ],
+  "timber": [
+   "timber block puzzle",
+   "timber drop: falling blocks"
+  ],
+  "decking": [
+   "decking calculator, material",
+   "decking calculator pro"
+  ],
+  "stairs": [
+   "stairs: stair calculator",
+   "stairsmeasure"
+  ],
+  "roof": [
+   "roofing calculator",
+   "roof pitch finder",
+   "roofing rafter calculator",
+   "roof pitch",
+   "roof pitch calculator app"
+  ],
+  "tiles": [],
+  "builders": [],
+  "joiner": [],
+  "screed": [
+   "concrete & screed calculator",
+   "essex concrete and screed"
+  ],
+  "mortar": [
+   "brick mortar calculator u.k."
+  ],
+  "plaster": [
+   "plaster calculator",
+   "plastercalculator",
+   "brick and plaster calculator"
+  ],
+  "cut list": [
+   "cut list optimiser",
+   "cut list optimiser - truepanel",
+   "cutshelf: cut list optimizer"
+  ],
+  "estimator": [
+   "estimator calculator"
+  ],
+  "metric": [
+   "metric conversion calculator apps"
+  ],
+  "fencing": [],
+  "slab": [
+   "concrete calculator: slab pour"
+  ],
+  "blocks": []
+ },
+ "pt": {
+  "construção": [
+   "calculadora construção: boq"
+  ],
+  "construcao": [],
+  "obras": [],
+  "cimento": [
+   "calculadora concreto - cimento",
+   "calculadora de betão e cimento"
+  ],
+  "azulejos": [
+   "calculadora de azulejos chão"
+  ],
+  "tinta": [],
+  "pladur": [],
+  "madeira": [],
+  "telhas": [
+   "estimador de telhas e tijolos"
+  ],
+  "tijolos": [],
+  "inclinação": [
+   "clinometer+ inclinação telhado",
+   "cálculo inclinação: slope calc",
+   "fator de inclinação do telhado",
+   "medidor inclinação telhado"
+  ],
+  "corte": [],
+  "obra": [],
+  "betão": [
+   "build24: calculadora de betão",
+   "calculadora betão fundação",
+   "calculadora de betão",
+   "calculadora de betão e cimento",
+   "calculadora de betão e custo",
+   "calculadora de obra e betão",
+   "calculadora de obras e betão"
+  ],
+  "betao": [],
+  "escadas": [
+   "brilho cobras e escadas jogos para crianças",
+   "calculadora de escadas",
+   "calculadora de escadas 3d",
+   "calculadora de escadas pro",
+   "calculadora escadas 2026",
+   "cobras e escadas",
+   "cobras e escadas - clássico",
+   "cobras e escadas 3d",
+   "cobras e escadas · leela"
+  ],
+  "escada": [
+   "brilho cobras e escadas jogos para crianças",
+   "calculadora de escadas",
+   "calculadora de escadas 3d",
+   "calculadora de escadas pro",
+   "calculadora escadas 2026",
+   "cobras e escadas",
+   "cobras e escadas - clássico",
+   "cobras e escadas 3d"
+  ],
+  "telhado": [
+   "telhados de construção",
+   "calculadora de telhados",
+   "calculo de telhado: custo, m2",
+   "clinometer+ inclinação telhado",
+   "fator de inclinação do telhado",
+   "medidor inclinação telhado"
+  ],
+  "azulejo": [
+   "calculadora de azulejos chão"
+  ],
+  "tijolo": [
+   "tijolo de madeira do verão"
+  ],
+  "pedreiro": [],
+  "carpinteiro": [],
+  "materiais": [
+   "materiais de construção",
+   "brickcalc – estima materiais",
+   "brickr - materiais de obra",
+   "buildcalc: materiais orçamento",
+   "calculadora de materiais",
+   "matiqo – calcula materiais",
+   "otimizador corte materiais"
+  ],
+  "orçamento": [],
+  "orcamento": [],
+  "calculadora": [],
+  "m3": [],
+  "área": [
+   "área distância calculadora map",
+   "área calculadora distância map"
+  ],
+  "volume": [
+   "batchratio volume calculator"
+  ],
+  "pavimento": [
+   "calculadora de pavimento"
+  ],
+  "remodelação": [
+   "remodelação, obras e orçamento"
+  ],
+  "bricolage": []
+ },
+ "br": {
+  "construção": [
+   "calculadora construção: boq"
+  ],
+  "construcao": [],
+  "drywall": [
+   "calculadora drywall",
+   "agent44labs drywall estimator",
+   "orçamento drywall",
+   "drywall calculator pro",
+   "drywall calculator lite"
+  ],
+  "piso": [
+   "calculadora de piso e azulejo"
+  ],
+  "azulejo": [
+   "calculadora de piso e azulejo"
+  ],
+  "tinta": [],
+  "material": [
+   "material de construcao",
+   "plantally: material estimator",
+   "jobsite calc: materials",
+   "obraki: material de construção"
+  ],
+  "laje": [
+   "calculadora de concreto: laje"
+  ],
+  "madeira": [
+   "timber drop: blocos de madeira"
+  ],
+  "tijolo": [
+   "tijolos bloco logic: jogo de puzzle grade",
+   "tijolo de madeira do verão"
+  ],
+  "pedreiro": [
+   "pedreiro orçamento"
+  ],
+  "telha": [
+   "telhanorte: tudo para sua obra",
+   "telhados de construção",
+   "calculadora de telhados",
+   "calculo de telhado: custo, m2"
+  ],
+  "corte": [],
+  "obra": [
+   "obra certa: orçamento de obra",
+   "obraki: material de construção"
+  ],
+  "concreto": [
+   "calculadora de concreto: laje",
+   "calculadora de concreto",
+   "concreto: calculadora pro"
+  ],
+  "cimento": [
+   "calculadora concreto & cimento",
+   "calculadora concreto - cimento",
+   "calculadora de betão e cimento"
+  ],
+  "escada": [
+   "cobra escada",
+   "cobras e escadas"
+  ],
+  "escadas": [
+   "cobras e escadas",
+   "brilho cobras e escadas jogos para crianças",
+   "calculadora de escadas",
+   "calculadora de escadas 3d",
+   "calculadora de escadas pro",
+   "calculadora escadas 2026",
+   "cobras e escadas - clássico",
+   "cobras e escadas board game"
+  ],
+  "telhado": [
+   "telhados de construção",
+   "calculadora de telhados",
+   "calculo de telhado: custo, m2"
+  ],
+  "porcelanato": [],
+  "bloco": [],
+  "carpinteiro": [],
+  "marceneiro": [],
+  "materiais": [
+   "calculadora de materiais",
+   "materiais de construção",
+   "materiais: tinta e cerâmica",
+   "balaroti comercio de materiais de construcao sa",
+   "brickcalc – estima materiais"
+  ],
+  "orçamento": [],
+  "calculadora": [
+   "calculadora construção: boq"
+  ],
+  "m3": [],
+  "área": [],
+  "reboco": [],
+  "ferragem": [],
+  "vergalhão": [
+   "vergalhão bbs - dobramento de"
+  ],
+  "areia": [],
+  "brita": [],
+  "argamassa": []
+ },
+ "de": {
+  "betonrechner": [
+   "betonrechner - beton rechner",
+   "betonrechner: beton & zement",
+   "betonrechner - kalkulator",
+   "betonrechner & betonmenge",
+   "baurechner & betonrechner"
+  ],
+  "rechner": [],
+  "treppe": [
+   "treppenrechner",
+   "treppenrechner: wange & stufen",
+   "treppen rechner",
+   "treppenrechner 3d",
+   "treppenrechner & treppenbau"
+  ],
+  "treppen": [
+   "treppenrechner",
+   "treppenrechner: wange & stufen",
+   "treppen rechner",
+   "treppenrechner 3d",
+   "treppenrechner & treppenbau"
+  ],
+  "dach": [],
+  "trockenbau": [
+   "trockenbau rechner",
+   "baurechner: beton, trockenbau"
+  ],
+  "holzrechner": [
+   "holzrechner - volumen & preis",
+   "woodcalc: holzrechner",
+   "zuschnitt holzrechner: cutlist"
+  ],
+  "holz": [
+   "holzrechner"
+  ],
+  "sparren": [
+   "dach zimmermann - sparren calc",
+   "redx dach - sparren rechner"
+  ],
+  "dachneigung": [
+   "dachrechner: dachneigung"
+  ],
+  "fliesen": [
+   "fliesenrechner: boden & wand",
+   "fliesen- und ziegelschätzer"
+  ],
+  "beton": [
+   "beton rechner",
+   "beton rechner: volumen & m3",
+   "beton rechner-lite",
+   "betonrechner - beton rechner"
+  ],
+  "treppenrechner": [
+   "treppenrechner & treppenbau",
+   "treppenrechner: treppenwange"
+  ],
+  "farbe": [],
+  "farbrechner": [
+   "farbrechner & tapetenrechner",
+   "farbrechner wandfarbe decke"
+  ],
+  "zuschnitt": [
+   "zuschnitt pro – schnittplan"
+  ],
+  "estrich": [
+   "estrichrechner: estrich & sand"
+  ],
+  "ziegel": [
+   "ziegeld – hausbau & budget"
+  ],
+  "kies": [],
+  "bau": [],
+  "baurechner": [
+   "baurechner: bauingenieur",
+   "baurechner pro²: dach & treppe",
+   "baurechner: beton, trockenbau",
+   "baurechner: beton & holz",
+   "baurechner & betonrechner",
+   "baurechner pro - handwerk",
+   "baurechner: beton & material"
+  ],
+  "handwerker": [],
+  "material": [
+   "plantally: material estimator",
+   "jobsite calc: materials"
+  ],
+  "mauer": [],
+  "zimmerer": [
+   "holzbau2.0 – zimmerer rechner"
+  ],
+  "schreiner": [
+   "schreiner calc",
+   "werkstattpro für schreiner"
+  ],
+  "m3": [],
+  "fläche": [
+   "flächenrechner"
+  ],
+  "volumen": [
+   "volumen rechner",
+   "beton rechner: volumen & m3",
+   "volumenrechner",
+   "volumenrechner -",
+   "volumen rechner – volsavvy",
+   "volumenrechner - capacon",
+   "volumenrechner für gruben und"
+  ],
+  "zement": [
+   "beton & zement rechner",
+   "betonrechner: beton & zement"
+  ],
+  "gipskarton": [],
+  "rigips": [],
+  "pflaster": [],
+  "dachziegel": []
+ }
+}
