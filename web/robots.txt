@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://truss-calc.vercel.app/sitemap.xml

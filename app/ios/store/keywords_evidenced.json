@@ -1,0 +1,296 @@
+{
+ "en-US": {
+  "storefront": "us",
+  "keywords": "rafter,drywall,board,feet,inch,lumber,cut,list,gravel,mulch,rebar,optimizer,cutlist,plywood,ft,sq",
+  "evidence": {
+   "rafter": "framing calc: rafter &amp; stairs",
+   "drywall": "drywall calculator pro",
+   "board": "board feet calculator",
+   "feet": "board feet calculator",
+   "inch": "feet inch calculator",
+   "lumber": "lumber calculator",
+   "cut": "cut list optimizer",
+   "list": "cut list optimizer",
+   "gravel": "gravel calculator",
+   "mulch": "mulch calculator",
+   "rebar": "rebar calculator",
+   "optimizer": "cut list optimizer",
+   "cutlist": "cutlist optimizer",
+   "plywood": "plywood cut",
+   "ft": "ft inch calculator",
+   "sq": "sq ft calculator"
+  }
+ },
+ "es-MX": {
+  "storefront": "us",
+  "keywords": "stringer,estimator,carpenter,pitch,handyman,carpentry,pea,tile,paint,roofing,asphalt,slab,cubic,yard",
+  "evidence": {
+   "stringer": "stair calculator &amp; stringer",
+   "estimator": "roofing calculator &amp; estimator",
+   "carpenter": "carpenter calculator",
+   "pitch": "roof calculator: pitch, angle",
+   "handyman": "handyman calculator",
+   "carpentry": "carpentry calculator",
+   "pea": "pea gravel calculator",
+   "tile": "tile calculator",
+   "paint": "paint calculator",
+   "roofing": "roofing calculator",
+   "asphalt": "asphalt calculator for paving projects",
+   "slab": "free concrete calculator apps for slab estimation",
+   "cubic": "cubic yard calculator",
+   "yard": "cubic yard calculator"
+  }
+ },
+ "en-GB": {
+  "storefront": "gb",
+  "keywords": "rafter,roofing,cut,list,optimiser,gravel,carpenter,decking,screed,mortar,plaster,estimator,slab,stairs,metric",
+  "evidence": {
+   "rafter": "roofing rafter calculator",
+   "roofing": "roofing calculator",
+   "cut": "cut list optimiser",
+   "list": "cut list optimiser",
+   "optimiser": "cut list optimiser - truepanel",
+   "gravel": "gravel calculator plus",
+   "carpenter": "carpenter calculator+",
+   "decking": "decking calculator, material",
+   "screed": "concrete & screed calculator",
+   "mortar": "brick mortar calculator u.k.",
+   "plaster": "plaster calculator",
+   "estimator": "estimator calculator",
+   "slab": "concrete calculator: slab pour",
+   "stairs": "stairs: stair calculator",
+   "metric": "metric conversion calculator apps"
+  }
+ },
+ "en-AU": {
+  "storefront": "au",
+  "keywords": "rafter,roofing,cut,list,optimiser,gravel,carpenter,decking,landscaping,retaining,wall,estimator,stairs",
+  "evidence": {
+   "rafter": "roof pitch: squares & rafters",
+   "roofing": "ridgekit roofing calculator",
+   "cut": "cut list optimiser",
+   "list": "cut list optimiser",
+   "optimiser": "cut list optimiser",
+   "gravel": "gravel calculator plus",
+   "carpenter": "pocketchippy: carpenter calc",
+   "decking": "decking calculator, material",
+   "landscaping": "landscaping calculator plus",
+   "retaining": "cantilever retaining wall",
+   "wall": "cantilever retaining wall",
+   "estimator": "sammy ai estimator for tradies",
+   "stairs": "stairs: stair calculator"
+  }
+ },
+ "fr-FR": {
+  "storefront": "fr",
+  "keywords": "chantier,batiment,placo,débit,découpe,calepinage,dalle,gravier,métré,menuiserie,menuisier,pente,ciment,plâtre,travaux,rénovation,surface,pouce",
+  "evidence": {
+   "chantier": "joistly: calculatrice chantier",
+   "batiment": "calcul du batiment",
+   "placo": "calculadora placo",
+   "débit": "cutplan : débit & découpe bois",
+   "découpe": "cutplan : débit & découpe bois",
+   "calepinage": "calepinage carrelage",
+   "dalle": "calcul béton : dalle et poteau",
+   "gravier": "calcul gravier & gravillon",
+   "métré": "métré peinture & papier peint",
+   "menuiserie": "plans de menuiserie & découpe",
+   "menuisier": "calcul bois - menuisier pro",
+   "pente": "calcul pente",
+   "ciment": "calcul béton & ciment",
+   "plâtre": "calcul béton, plaque de plâtre",
+   "travaux": "renomate: travaux & rénovation",
+   "rénovation": "renomate: travaux & rénovation",
+   "surface": "calcul de surface",
+   "pouce": "pouces centimètre"
+  }
+ },
+ "de-DE": {
+  "storefront": "de",
+  "keywords": "betonrechner,treppe,treppen,trockenbau,holzrechner,holz,sparren,dachneigung,fliesen,farbrechner,estrich,zimmerer,schreiner,zement,fläche,volumen,ziegel",
+  "evidence": {
+   "betonrechner": "betonrechner - beton rechner",
+   "treppe": "treppenrechner",
+   "treppen": "treppenrechner",
+   "trockenbau": "trockenbau rechner",
+   "holzrechner": "holzrechner - volumen & preis",
+   "holz": "holzrechner",
+   "sparren": "dach zimmermann - sparren calc",
+   "dachneigung": "dachrechner: dachneigung",
+   "fliesen": "fliesenrechner: boden & wand",
+   "farbrechner": "farbrechner & tapetenrechner",
+   "estrich": "estrichrechner: estrich & sand",
+   "zimmerer": "holzbau2.0 – zimmerer rechner",
+   "schreiner": "schreiner calc",
+   "zement": "beton & zement rechner",
+   "fläche": "flächenrechner",
+   "volumen": "volumen rechner",
+   "ziegel": "ziegeld – hausbau & budget"
+  }
+ },
+ "es-ES": {
+  "storefront": "es",
+  "keywords": "despiece,azulejos,azulejo,baldosa,carpintería,carpintero,materiales,presupuesto,superficie,escalera,tejado,pulgadas",
+  "evidence": {
+   "despiece": "carpintería: planos y despiece",
+   "azulejos": "calculadora de azulejos: cajas",
+   "azulejo": "calculadora de azulejos: cajas",
+   "baldosa": "calculadora azulejos baldosas",
+   "carpintería": "carpintería: planos y despiece",
+   "carpintero": "carpintero app - calculadora",
+   "materiales": "brickcalc – estima materiales",
+   "presupuesto": "presupuestos de obra",
+   "superficie": "calculadora de superficies",
+   "escalera": "calculadora de escaleras",
+   "tejado": "calculadora de tejado, techo",
+   "pulgadas": "pulgadas, pies, yardas y millas conversor"
+  }
+ },
+ "it": {
+  "storefront": "it",
+  "keywords": "edile,calcolo,piastrelle,cartongesso,cemento,ghiaia,legno,pavimento,preventivo,computo,metrico,metri,cubi,superficie,falegname,pollici",
+  "evidence": {
+   "edile": "calcolatrice edile: ingegneria",
+   "calcolo": "calcolo codice fiscale",
+   "piastrelle": "calcolo piastrelle: scatole",
+   "cartongesso": "calcolo cartongesso",
+   "cemento": "calcolatrice edile: cemento",
+   "ghiaia": "calcolatore ghiaia e costi",
+   "legno": "falegnameria: progetti legno",
+   "pavimento": "calcolatore di pavimento",
+   "preventivo": "preventivo edile",
+   "computo": "computo metrico: calcestruzzo",
+   "metrico": "computo metrico: calcestruzzo",
+   "metri": "calcolo volume: metri cubi",
+   "cubi": "calcolo volume: metri cubi",
+   "superficie": "calcolatore area superficie",
+   "falegname": "falegnameria: progetti legno",
+   "pollici": "calcolo piedi pollici taglio"
+  }
+ },
+ "pt-PT": {
+  "storefront": "pt",
+  "keywords": "construção,cimento,azulejos,azulejo,telhas,telhado,inclinação,materiais,pavimento,remodelação,área,volume",
+  "evidence": {
+   "construção": "calculadora construção: boq",
+   "cimento": "calculadora concreto - cimento",
+   "azulejos": "calculadora de azulejos chão",
+   "azulejo": "calculadora de azulejos chão",
+   "telhas": "estimador de telhas e tijolos",
+   "telhado": "telhados de construção",
+   "inclinação": "clinometer+ inclinação telhado",
+   "materiais": "materiais de construção",
+   "pavimento": "calculadora de pavimento",
+   "remodelação": "remodelação, obras e orçamento",
+   "área": "área distância calculadora map",
+   "volume": "batchratio volume calculator"
+  }
+ },
+ "pt-BR": {
+  "storefront": "br",
+  "keywords": "construção,drywall,piso,azulejo,laje,cimento,pedreiro,telha,material,materiais,vergalhão",
+  "evidence": {
+   "construção": "calculadora construção: boq",
+   "drywall": "calculadora drywall",
+   "piso": "calculadora de piso e azulejo",
+   "azulejo": "calculadora de piso e azulejo",
+   "laje": "calculadora de concreto: laje",
+   "cimento": "calculadora concreto & cimento",
+   "pedreiro": "pedreiro orçamento",
+   "telha": "telhanorte: tudo para sua obra",
+   "material": "material de construcao",
+   "materiais": "calculadora de materiais",
+   "vergalhão": "vergalhão bbs - dobramento de"
+  }
+ },
+ "nl-NL": {
+  "storefront": "nl",
+  "keywords": "bouwrekenaar,betoncalculator,gipsplaat,tegels,tegel,zaaglijst,spanten,trappen,stenen,bakstenen,timmerman,klussen,materiaal,oppervlakte,vloer,cement",
+  "evidence": {
+   "bouwrekenaar": "bouwrekenaar: beton, gipsplaat",
+   "betoncalculator": "betoncalculator - betonvolume",
+   "gipsplaat": "bouwrekenaar: beton, gipsplaat",
+   "tegels": "tegels en bakstenen schatter",
+   "tegel": "eurocol tegelklus app",
+   "zaaglijst": "kesvo: zaagplan & zaaglijst",
+   "spanten": "redx dak - spanten calculator",
+   "trappen": "redx trappen - 3d rekenmachine",
+   "stenen": "stenen & centen – bouwbudget",
+   "bakstenen": "tegels en bakstenen schatter",
+   "timmerman": "dak timmerman - dakspar calc",
+   "klussen": "renostack: verbouwing, klussen",
+   "materiaal": "brickcalc – materiaal est.",
+   "oppervlakte": "oppervlakte berekenen, vormen",
+   "vloer": "m2 berekenen: kamer & vloer",
+   "cement": "betoncalculator & cement"
+  }
+ },
+ "pl": {
+  "storefront": "pl",
+  "keywords": "stolarz,ciesielski,remont,kosztorys,cement,tynk",
+  "evidence": {
+   "stolarz": "stolarz calc",
+   "ciesielski": "kalkulator ciesielski",
+   "remont": "roomcost: kosztorys remontu",
+   "kosztorys": "roomcost: kosztorys remontu",
+   "cement": "concrete & cement calculator",
+   "tynk": "tynko: remont i budowa domu"
+  }
+ },
+ "ar-SA": {
+  "storefront": "sa",
+  "keywords": "مقاول,مقاولات,حديد,مواد",
+  "evidence": {
+   "مقاول": "قدة: حسابات مقاولات وتشطيبات",
+   "مقاولات": "قدة: حسابات مقاولات وتشطيبات",
+   "حديد": "المعاصرون حديد واسمنت",
+   "مواد": "مواد البناء"
+  }
+ },
+ "en-CA": {
+  "storefront": "us",
+  "keywords": "rafter,drywall,board,feet,inch,lumber,cut,list,gravel,mulch,rebar,estimator,stringer,carpenter,pitch",
+  "evidence": {
+   "rafter": "framing calc: rafter &amp; stairs",
+   "drywall": "drywall calculator pro",
+   "board": "board feet calculator",
+   "feet": "board feet calculator",
+   "inch": "feet inch calculator",
+   "lumber": "lumber calculator",
+   "cut": "cut list optimizer",
+   "list": "cut list optimizer",
+   "gravel": "gravel calculator",
+   "mulch": "mulch calculator",
+   "rebar": "rebar calculator",
+   "estimator": "roofing calculator &amp; estimator",
+   "stringer": "stair calculator &amp; stringer",
+   "carpenter": "carpenter calculator",
+   "pitch": "roof calculator: pitch, angle"
+  }
+ },
+ "fr-CA": {
+  "storefront": "fr",
+  "keywords": "chantier,batiment,placo,débit,découpe,calepinage,dalle,gravier,métré,menuiserie,menuisier,pente,ciment,plâtre,travaux,rénovation,surface,pouce",
+  "evidence": {
+   "chantier": "joistly: calculatrice chantier",
+   "batiment": "calcul du batiment",
+   "placo": "calculadora placo",
+   "débit": "cutplan : débit & découpe bois",
+   "découpe": "cutplan : débit & découpe bois",
+   "calepinage": "calepinage carrelage",
+   "dalle": "calcul béton : dalle et poteau",
+   "gravier": "calcul gravier & gravillon",
+   "métré": "métré peinture & papier peint",
+   "menuiserie": "plans de menuiserie & découpe",
+   "menuisier": "calcul bois - menuisier pro",
+   "pente": "calcul pente",
+   "ciment": "calcul béton & ciment",
+   "plâtre": "calcul béton, plaque de plâtre",
+   "travaux": "renomate: travaux & rénovation",
+   "rénovation": "renomate: travaux & rénovation",
+   "surface": "calcul de surface",
+   "pouce": "pouces centimètre"
+  }
+ },
+ "_note": "Every keyword is a word Apple's own App Store autocomplete suggests in that storefront next to a construction or calculator word (evidence = one such suggestion). en-CA and fr-CA reuse US / France data (no Canadian run). Collected 2026-12-02 by ~/projects/apps/buildcalc-aso/verify_kw.py + judge_kw.py."
+}
