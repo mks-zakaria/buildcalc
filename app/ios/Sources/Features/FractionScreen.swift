@@ -23,33 +23,49 @@ struct FractionScreen: View {
         ["C", "0", ".", "+"],
     ]
 
+    @Environment(\.horizontalSizeClass) private var hSize
+    private var wide: Bool { hSize == .regular }
+
     var body: some View {
-        VStack(spacing: 12) {
-            display
-            tapeView
-            Grid(horizontalSpacing: 10, verticalSpacing: 10) {
-                ForEach(keys, id: \.self) { rowKeys in
-                    GridRow { ForEach(rowKeys, id: \.self) { key($0) } }
+        Group {
+            if wide {
+                // iPad: answer and tape on the left, a keypad at a normal key size on the right
+                HStack(alignment: .top, spacing: 24) {
+                    VStack(spacing: 12) { display; tapeView }
+                        .frame(maxWidth: .infinity)
+                    keypad.frame(width: 460)
                 }
-                GridRow {
-                    key("⌫")
-                    Button { equals() } label: {
-                        Text("=").font(.title.weight(.semibold))
-                            .frame(maxWidth: .infinity).frame(height: 56)
-                            .foregroundStyle(.white)
-                            .background(Theme.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-                    .gridCellColumns(3)
-                    .disabled(result == nil)
-                    .accessibilityIdentifier("key.equals")
-                }
+                .frame(maxWidth: 1180)
+                .frame(maxWidth: .infinity)
+            } else {
+                VStack(spacing: 12) { display; tapeView; keypad }
             }
         }
-        .padding(16)
+        .padding(wide ? 24 : 16)
         .background(Theme.page)
         .navigationTitle(L("Feet & Inches"))
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var keypad: some View {
+        Grid(horizontalSpacing: 10, verticalSpacing: 10) {
+            ForEach(keys, id: \.self) { rowKeys in
+                GridRow { ForEach(rowKeys, id: \.self) { key($0) } }
+            }
+            GridRow {
+                key("⌫")
+                Button { equals() } label: {
+                    Text("=").font(.title.weight(.semibold))
+                        .frame(maxWidth: .infinity).frame(height: 56)
+                        .foregroundStyle(.white)
+                        .background(Theme.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .gridCellColumns(3)
+                .disabled(result == nil)
+                .accessibilityIdentifier("key.equals")
+            }
+        }
     }
 
     private var display: some View {

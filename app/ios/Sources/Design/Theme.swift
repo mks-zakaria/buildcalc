@@ -97,3 +97,22 @@ struct BlueprintGrid: Shape {
         return p
     }
 }
+
+/// iPad: keeps a list at a comfortable reading width (about 760 pt) in the middle of a wide
+/// screen, the way Settings does. iPhone layouts are untouched.
+struct ReadableWidth: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var hSize
+    func body(content: Content) -> some View {
+        if hSize == .regular {
+            GeometryReader { g in
+                content.contentMargins(.horizontal, max(20, (g.size.width - 760) / 2), for: .scrollContent)
+            }
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    func readableWidth() -> some View { modifier(ReadableWidth()) }
+}

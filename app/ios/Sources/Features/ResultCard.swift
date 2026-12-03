@@ -166,7 +166,7 @@ struct ResultCard: View {
     }
 
     static var appName: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Build Calc"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Truss"
     }
 
     /// The card as a 1080-pixel-wide image.
@@ -217,6 +217,13 @@ enum CardSharing {
         var items: [Any] = []
         if let card { items.append(card) }
         items.append(text)
-        top.present(UIActivityViewController(activityItems: items, applicationActivities: nil), animated: true)
+        let sheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        // iPad shows the share sheet as a popover, which must be anchored or it never appears
+        if let pop = sheet.popoverPresentationController {
+            pop.sourceView = top.view
+            pop.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.midY, width: 0, height: 0)
+            pop.permittedArrowDirections = []
+        }
+        top.present(sheet, animated: true)
     }
 }

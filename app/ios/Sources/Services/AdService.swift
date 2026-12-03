@@ -27,7 +27,9 @@ final class AdService: NSObject {
         static let banner = "ca-app-pub-3940256099942544/2435281174"
         static let interstitial = "ca-app-pub-3940256099942544/4411468910"
         #else
-        #error("Create the AdMob app and its banner + interstitial units, then put the real ids here and in project.yml (GADApplicationIdentifier).")
+        // AdMob app "Truss: Construction Calculator" ca-app-pub-4306191597700064~8952502064
+        static let banner = "ca-app-pub-4306191597700064/7083605360"          // Truss Banner
+        static let interstitial = "ca-app-pub-4306191597700064/1250106016"    // Truss Interstitial
         #endif
     }
     static let interstitialEvery = 3

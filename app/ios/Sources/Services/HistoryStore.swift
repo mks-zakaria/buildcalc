@@ -48,6 +48,29 @@ final class HistoryStore {
         persist()
     }
 
+    // MARK: rating prompt
+
+    /// Called when the user presses Save. True when it is a good moment to ask for a rating:
+    /// saves on at least 3 different days and 5 in all, at most once per app version. iOS still
+    /// decides whether the sheet shows (and caps it at 3 a year). Never during UI tests.
+    func noteSaveAndCheckReview(now: Date = Date(), defaults: UserDefaults = .standard) -> Bool {
+        if AdService.shared.isUITest { return false }
+        let day = Self.dayFormatter.string(from: now)
+        var days = Set(defaults.stringArray(forKey: "review.days") ?? [])
+        days.insert(day)
+        defaults.set(Array(days.sorted().suffix(30)), forKey: "review.days")
+        let saves = defaults.integer(forKey: "review.saves") + 1
+        defaults.set(saves, forKey: "review.saves")
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+        guard days.count >= 3, saves >= 5, defaults.string(forKey: "review.askedVersion") != version else { return false }
+        defaults.set(version, forKey: "review.askedVersion")
+        return true
+    }
+
+    private static let dayFormatter: DateFormatter = {
+        let f = DateFormatter(); f.calendar = Calendar(identifier: .gregorian); f.dateFormat = "yyyy-MM-dd"; return f
+    }()
+
     func remove(at offsets: IndexSet) {
         for i in offsets.sorted(by: >) { try? FileManager.default.removeItem(at: cardURL(for: items.remove(at: i))) }
         persist()

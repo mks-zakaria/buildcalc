@@ -14,6 +14,12 @@ final class BuildCalcUITests: XCTestCase {
     private func type(_ text: String, into id: String) {
         let field = app.textFields[id]
         XCTAssertTrue(field.waitForExistence(timeout: 5), "\(id) missing")
+        // A field under the keyboard (or its fraction chips) would send the tap to a chip
+        // instead, so close the keyboard first, as a person would.
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists, field.frame.maxY > keyboard.frame.minY - 70, app.buttons["Done"].exists {
+            app.buttons["Done"].tap()
+        }
         field.tap()
         field.typeText(text)
     }
@@ -79,12 +85,14 @@ final class BuildCalcUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["calc.primary"].label, "1")
 
         app.buttons["Done"].tap()
+        reveal(app.buttons["cut.add"])   // below the fold on a 6.1" phone
         app.buttons["cut.add"].tap()
         type("90", into: "cut.part.1.length")
         type("46", into: "cut.part.1.width")
         XCTAssertEqual(app.staticTexts["calc.primary"].label, "2")
 
         app.buttons["Done"].tap()
+        reveal(app.buttons["cut.add"])   // below the fold on a 6.1" phone
         app.buttons["cut.add"].tap()
         type("100", into: "cut.part.2.length")
         type("50", into: "cut.part.2.width")

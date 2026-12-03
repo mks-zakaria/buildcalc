@@ -41,6 +41,7 @@ struct HistoryScreen: View {
                     }
                     .onDelete { history.remove(at: $0) }
                 }
+                .readableWidth()
             }
         }
         .background(Theme.page)
@@ -183,11 +184,16 @@ struct AboutScreen: View {
                     Button(L("Ad privacy choices")) { AdService.shared.showPrivacyOptions() }
                         .accessibilityIdentifier("about.privacy")
                 }
+                Link(L("Privacy policy"), destination: URL(string: "https://truss-calc.vercel.app/privacy.html")!)
+                    .accessibilityIdentifier("about.policy")
+                Link(L("Support"), destination: URL(string: "https://truss-calc.vercel.app/support.html")!)
+                    .accessibilityIdentifier("about.support")
             }
             Section {
                 LabeledContent(L("Version"), value: version)
             }
         }
+        .readableWidth()
         .navigationTitle(L("Settings"))
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -7,6 +7,9 @@ struct HomeScreen: View {
     @Environment(HistoryStore.self) private var history
     @AppStorage(Prefs.unitsKey) private var units = UnitSystem.imperial.rawValue
     private var metric: Bool { units == UnitSystem.metric.rawValue }
+    @Environment(\.horizontalSizeClass) private var hSize
+    /// Cards per row: two on iPhone, four on iPad.
+    private var cols: Int { hSize == .regular ? 4 : 2 }
 
     /// Trade groups, in the order a job runs: ground, structure, roof and finish, then the tools.
     static let groups: [(title: String, ids: [String])] = [
@@ -35,15 +38,18 @@ struct HomeScreen: View {
                         Text(L(group.title)).sectionHeader()
                         // A plain grid, not a lazy one: 13 cards, and cards stay put when you come back.
                         Grid(horizontalSpacing: Theme.S.md, verticalSpacing: Theme.S.md) {
-                            ForEach(Array(stride(from: 0, to: calcs.count, by: 2)), id: \.self) { i in
+                            ForEach(Array(stride(from: 0, to: calcs.count, by: cols)), id: \.self) { i in
                                 GridRow {
-                                    ForEach(calcs[i..<min(i + 2, calcs.count)]) { calc in
+                                    ForEach(calcs[i..<min(i + cols, calcs.count)]) { calc in
                                         ToolCard(symbol: calc.symbol, title: calc.title, subtitle: calc.subtitle) {
                                             path.append(calc.id == Catalog.cutListID ? .cutList(restore: nil) : .tool(calc.id, restore: nil))
                                         }
                                         .accessibilityIdentifier("tool.\(calc.id)")
                                     }
-                                    if i + 1 >= calcs.count { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) }
+                                    // keep the last row's cards the same width as the rows above
+                                    ForEach(0..<max(0, i + cols - calcs.count), id: \.self) { _ in
+                                        Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                                    }
                                 }
                             }
                         }
@@ -51,9 +57,11 @@ struct HomeScreen: View {
                 }
             }
             .padding(Theme.S.lg)
+            .frame(maxWidth: 1180)
+            .frame(maxWidth: .infinity)
         }
         .background(Theme.bg)
-        .navigationTitle("Build Calc")
+        .navigationTitle("Truss")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { path.append(.history) } label: { Image(systemName: "clock.arrow.circlepath") }

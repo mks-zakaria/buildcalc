@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// What the cut-list screen holds, saved as JSON in history so a list reopens as typed.
@@ -51,6 +52,7 @@ struct CutListState: Codable, Equatable {
 /// and a drawing of every cut.
 struct CutListScreen: View {
     @Environment(HistoryStore.self) private var history
+    @Environment(\.requestReview) private var requestReview
     @AppStorage(Prefs.unitsKey) private var units = UnitSystem.imperial.rawValue
     private var metric: Bool { units == UnitSystem.metric.rawValue }
     @State private var state: CutListState
@@ -70,52 +72,28 @@ struct CutListScreen: View {
         let rows = Self.rows(plan, state: state, metric: metric)
         ScrollViewReader { proxy in
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.S.lg) {
-                Picker(L("Stock"), selection: $state.boards) {
-                    Text(L("Panels")).tag(false)
-                    Text(L("Boards")).tag(true)
-                }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("cut.mode")
-
-                stockCard
-                partsCard
-
-                if let plan {
-                    Color.clear.frame(height: 0).id("results")
-                    if !plan.tooBig.isEmpty {
-                        Label(String(format: L("Too big for the stock: %@"), Array(Set(plan.tooBig)).sorted().joined(separator: ", ")),
-                              systemImage: "exclamationmark.triangle.fill")
-                            .font(Theme.F.label).foregroundStyle(Theme.danger)
-                            .accessibilityIdentifier("cut.tooBig")
+            Group {
+                if wide {
+                    // iPad: stock and parts on the left, the cutting plans on the right
+                    HStack(alignment: .top, spacing: 20) {
+                        VStack(alignment: .leading, spacing: Theme.S.lg) { modePicker; stockCard; partsCard; howItWorks }
+                            .frame(maxWidth: .infinity)
+                        VStack(alignment: .leading, spacing: Theme.S.lg) { results(plan, rows) }
+                            .frame(maxWidth: .infinity)
                     }
-                    ForEach(plan.stock.indices, id: \.self) { i in
-                        VStack(alignment: .leading, spacing: Theme.S.sm) {
-                            Text("\(state.boards ? L("Board") : L("Sheet")) \(i + 1)").sectionHeader()
-                            CutDiagram(plan: plan, index: i, boards: state.boards, metric: metric)
-                                .accessibilityIdentifier("cut.diagram")
-                            // every part on this piece, including the strips too thin to label
-                            Text(Self.partsLine(plan.stock[i]))
-                                .font(Theme.F.caption).foregroundStyle(Theme.textMuted)
-                        }
+                    .frame(maxWidth: 1180)
+                    .frame(maxWidth: .infinity)
+                } else {
+                    VStack(alignment: .leading, spacing: Theme.S.lg) {
+                        modePicker
+                        stockCard
+                        partsCard
+                        results(plan, rows)
+                        howItWorks
                     }
-                    actions(rows)
                 }
-
-                VStack(alignment: .leading, spacing: Theme.S.sm) {
-                    Label(L("How it's worked out"), systemImage: "function")
-                        .font(Theme.F.label).foregroundStyle(Theme.text)
-                    Text(L(state.boards
-                           ? "Parts are cut longest first, each from the board with the least room left that still fits it. One saw kerf is left between parts."
-                           : "Parts are placed largest first with straight cuts that run across the whole piece, as on a table saw or track saw. One saw kerf is left between parts. Turn off \"Parts can turn\" when the grain must run along the sheet's length."))
-                        .font(.system(size: 15)).foregroundStyle(Theme.textMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(Theme.S.lg)
-                .card()
             }
-            .padding(.horizontal, 16).padding(.bottom, 16).padding(.top, 6)
+            .padding(.horizontal, wide ? 24 : 16).padding(.bottom, 16).padding(.top, 6)
         }
         #if DEBUG
         .task {   // screenshots of the cutting plans: `-screen cutlist -demo -scrollResults`
@@ -233,6 +211,56 @@ struct CutListScreen: View {
                     .accessibilityIdentifier("cut.rotate")
             }
         }
+        .card()
+    }
+
+    @Environment(\.horizontalSizeClass) private var hSize
+    private var wide: Bool { hSize == .regular }
+
+    private var modePicker: some View {
+        Picker(L("Stock"), selection: $state.boards) {
+            Text(L("Panels")).tag(false)
+            Text(L("Boards")).tag(true)
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("cut.mode")
+    }
+
+    @ViewBuilder private func results(_ plan: CutList.Plan?, _ rows: [ResultRow]) -> some View {
+        if let plan {
+            Color.clear.frame(height: 0).id("results")
+            if !plan.tooBig.isEmpty {
+                Label(String(format: L("Too big for the stock: %@"), Array(Set(plan.tooBig)).sorted().joined(separator: ", ")),
+                      systemImage: "exclamationmark.triangle.fill")
+                    .font(Theme.F.label).foregroundStyle(Theme.danger)
+                    .accessibilityIdentifier("cut.tooBig")
+            }
+            ForEach(plan.stock.indices, id: \.self) { i in
+                VStack(alignment: .leading, spacing: Theme.S.sm) {
+                    Text("\(state.boards ? L("Board") : L("Sheet")) \(i + 1)").sectionHeader()
+                    CutDiagram(plan: plan, index: i, boards: state.boards, metric: metric)
+                        .accessibilityIdentifier("cut.diagram")
+                    // every part on this piece, including the strips too thin to label
+                    Text(Self.partsLine(plan.stock[i]))
+                        .font(Theme.F.caption).foregroundStyle(Theme.textMuted)
+                }
+            }
+            actions(rows)
+        }
+    }
+
+    private var howItWorks: some View {
+        VStack(alignment: .leading, spacing: Theme.S.sm) {
+            Label(L("How it's worked out"), systemImage: "function")
+                .font(Theme.F.label).foregroundStyle(Theme.text)
+            Text(L(state.boards
+                   ? "Parts are cut longest first, each from the board with the least room left that still fits it. One saw kerf is left between parts."
+                   : "Parts are placed largest first with straight cuts that run across the whole piece, as on a table saw or track saw. One saw kerf is left between parts. Turn off \"Parts can turn\" when the grain must run along the sheet's length."))
+                .font(.system(size: 15)).foregroundStyle(Theme.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Theme.S.lg)
         .card()
     }
 
@@ -357,6 +385,9 @@ struct CutListScreen: View {
                 history.add(item, card: card(rows, date: item.date))
                 saved = true
                 AdService.shared.requestTrackingIfNeeded()
+                if history.noteSaveAndCheckReview() {
+                    Task { try? await Task.sleep(for: .seconds(1.5)); requestReview() }
+                }
             } label: {
                 Label(saved ? L("Saved") : L("Save"), systemImage: saved ? "checkmark" : "tray.and.arrow.down")
                     .frame(maxWidth: .infinity).padding(.vertical, 6)

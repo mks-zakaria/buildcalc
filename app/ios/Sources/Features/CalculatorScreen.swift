@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// One screen for every material calculator: the form comes from `calc.fields`, the
@@ -7,12 +8,14 @@ struct CalculatorScreen: View {
     /// The units this form is in: the saved ones when reopening history, otherwise Settings.
     private let metric: Bool
     @Environment(HistoryStore.self) private var history
+    @Environment(\.requestReview) private var requestReview
     @State private var raw: [String: String]
     @State private var saved = false
     @State private var showedResult = false
     @State private var sharing = false
     @State private var snapshotter = ModelSnapshotter()
     @FocusState private var focus: String?
+    @Environment(\.horizontalSizeClass) private var hSize
 
     static let unitsKey = "_units"
 
@@ -32,110 +35,30 @@ struct CalculatorScreen: View {
     var body: some View {
         let rows = rows
         ScrollView {
-            VStack(spacing: 14) {
-                if !model.isEmpty {
-                    ModelView(parts: model, startYaw: Model3D.startYaw(for: calc.id), snapshotter: snapshotter)
-                        .frame(height: 190)
-                        .frame(maxWidth: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: Theme.R.lg, style: .continuous))
-                        // the dimensions the model is drawn from, so the picture can be checked
-                        .overlay(alignment: .bottomLeading) {
-                            let dims = dimensionText()
-                            if !dims.isEmpty {
-                                Text(dims)
-                                    .font(Theme.F.number(15)).foregroundStyle(Theme.onSlab)
-                                    .lineLimit(1).minimumScaleFactor(0.7)
-                                    .padding(.horizontal, Theme.S.md).padding(.vertical, 6)
-                                    .background(Color(UIColor(hex: 0x1F2731)).opacity(0.92), in: Capsule())
-                                    .padding(Theme.S.md)
-                                    .accessibilityIdentifier("calc.dims")
-                            }
-                        }
-                }
-                VStack(spacing: 0) {
-                    ForEach(Array(visibleFields.enumerated()), id: \.element.id) { i, field in
-                        if i > 0 { Divider().padding(.leading, 14) }
-                        FieldRow(field: field, metric: metric, raw: $raw, focus: $focus)
+            Group {
+                if wide {
+                    // iPad: what you type on the left, what you get on the right
+                    HStack(alignment: .top, spacing: 20) {
+                        VStack(spacing: 14) { fieldsCard; fractionRow; actions(rows); noteCard }
+                            .frame(maxWidth: .infinity)
+                        VStack(spacing: 14) { modelPanel; breakdown(rows) }
+                            .frame(maxWidth: .infinity)
                     }
+                    .frame(maxWidth: 1180)
+                    .frame(maxWidth: .infinity)
+                } else {
+                    VStack(spacing: 14) { modelPanel; fieldsCard; breakdown(rows); actions(rows); noteCard }
                 }
-                .card()
-
-                if rows.count > 1 {
-                    Text(L("Breakdown")).sectionHeader().padding(.top, Theme.S.xs)
-                    VStack(spacing: 0) {
-                        ForEach(Array(rows.dropFirst().enumerated()), id: \.element.id) { i, r in
-                            if i > 0 { Divider().padding(.leading, 14) }
-                            HStack {
-                                Text(r.label).font(Theme.F.body).foregroundStyle(Theme.textMuted)
-                                Spacer()
-                                Text(r.value).font(Theme.F.number(18))
-                                    .foregroundStyle(r.isCost == true ? Theme.accent : Theme.text)
-                            }
-                            .padding(.horizontal, 14).padding(.vertical, 12)
-                            .accessibilityElement(children: .combine)
-                        }
-                    }
-                    .card()
-                }
-
-                if !rows.isEmpty {
-                    HStack(spacing: 12) {
-                        Button {
-                            var inputs = raw
-                            inputs[Self.unitsKey] = metric ? UnitSystem.metric.rawValue : UnitSystem.imperial.rawValue
-                            let item = SavedCalc(toolID: calc.id, toolTitle: title, date: Date(), inputs: inputs, rows: rows)
-                            saved = true
-                            Task {
-                                history.add(item, card: await card(rows, date: item.date))
-                                AdService.shared.requestTrackingIfNeeded()
-                            }
-                        } label: {
-                            Label(L(saved ? "Saved" : "Save"), systemImage: saved ? "checkmark" : "tray.and.arrow.down")
-                                .frame(maxWidth: .infinity).padding(.vertical, 6)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .disabled(saved)
-                        .accessibilityIdentifier("calc.save")
-
-                        Button {
-                            sharing = true
-                            Task {
-                                CardSharing.present(card: await card(rows, date: Date()), text: shareText(rows))
-                                sharing = false
-                            }
-                        } label: {
-                            // drawing the card takes a moment on older phones: show that it's working
-                            Group {
-                                if sharing { ProgressView() } else { Label(L("Share"), systemImage: "square.and.arrow.up") }
-                            }
-                            .frame(maxWidth: .infinity).padding(.vertical, 6)
-                        }
-                        .buttonStyle(.bordered)
-                        .disabled(sharing)
-                        .accessibilityIdentifier("calc.share")
-                    }
-                }
-
-                // How the figures are worked out: open by default, so it is never hidden
-                VStack(alignment: .leading, spacing: Theme.S.sm) {
-                    Label(L("How it's worked out"), systemImage: "function")
-                        .font(Theme.F.label).foregroundStyle(Theme.text)
-                    Text(L(calc.note(metric: metric)))
-                        .font(.system(size: 15)).foregroundStyle(Theme.textMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(Theme.S.lg)
-                .card()
-                .accessibilityElement(children: .combine)
             }
-            .padding(.horizontal, 16).padding(.bottom, 16).padding(.top, 6)
+            .padding(.horizontal, wide ? 24 : 16).padding(.bottom, 16).padding(.top, 6)
         }
         .scrollDismissesKeyboard(.interactively)
         // Pinned, not scrolled: the answer stays on screen while the keyboard covers the lower fields.
         .safeAreaInset(edge: .top, spacing: 0) {
             headline(rows)
-                .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 8)
+                .frame(maxWidth: wide ? 1180 : .infinity)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, wide ? 24 : 16).padding(.top, 8).padding(.bottom, 8)
                 .background(Theme.page)
         }
         .background(Theme.page)
@@ -147,16 +70,10 @@ struct CalculatorScreen: View {
                     .accessibilityIdentifier("calc.clear")
             }
             ToolbarItemGroup(placement: .keyboard) {
-                if !metric, let f = focus, f.hasSuffix(".in") || isInchesField(f) {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) {
-                            ForEach(["1/2", "1/4", "3/4", "1/8", "3/8", "5/8", "7/8", "1/16"], id: \.self) { frac in
-                                Button(frac) { setFraction(frac, on: f) }
-                                    .buttonStyle(.bordered).font(.callout)
-                                    .accessibilityIdentifier("frac.\(frac)")
-                            }
-                        }
-                    }
+                // iPhone: fractions ride above the keyboard. iPad: the floating keyboard bar
+                // swallows the first tap, so the chips sit under the form instead (fractionRow).
+                if !wide, let f = inchesFocus {
+                    ScrollView(.horizontal, showsIndicators: false) { fractionChips(f) }
                 }
                 Spacer()
                 Button(L("Done")) { focus = nil }.fontWeight(.semibold)
@@ -166,6 +83,145 @@ struct CalculatorScreen: View {
         .onChange(of: rows.isEmpty) { _, empty in if !empty { showedResult = true } }
         .onAppear { if !rows.isEmpty { showedResult = true } }
         .onDisappear { if showedResult { AdService.shared.calculationFinished() } }
+    }
+
+    // MARK: - pieces, arranged in one column on iPhone and two on iPad
+
+    private var wide: Bool { hSize == .regular }
+    private var modelHeight: CGFloat { wide ? 380 : 190 }
+
+    @ViewBuilder private var modelPanel: some View {
+        if !model.isEmpty {
+            ModelView(parts: model, startYaw: Model3D.startYaw(for: calc.id), snapshotter: snapshotter)
+                .frame(height: modelHeight)
+                .frame(maxWidth: .infinity)
+                .clipShape(RoundedRectangle(cornerRadius: Theme.R.lg, style: .continuous))
+                // the dimensions the model is drawn from, so the picture can be checked
+                .overlay(alignment: .bottomLeading) {
+                    let dims = dimensionText()
+                    if !dims.isEmpty {
+                        Text(dims)
+                            .font(Theme.F.number(15)).foregroundStyle(Theme.onSlab)
+                            .lineLimit(1).minimumScaleFactor(0.7)
+                            .padding(.horizontal, Theme.S.md).padding(.vertical, 6)
+                            .background(Color(UIColor(hex: 0x1F2731)).opacity(0.92), in: Capsule())
+                            .padding(Theme.S.md)
+                            .accessibilityIdentifier("calc.dims")
+                    }
+                }
+        }
+    }
+
+    /// The inches field being edited, when fractions apply to it.
+    private var inchesFocus: String? {
+        guard !metric, let f = focus, f.hasSuffix(".in") || isInchesField(f) else { return nil }
+        return f
+    }
+
+    private func fractionChips(_ f: String) -> some View {
+        HStack(spacing: 6) {
+            ForEach(["1/2", "1/4", "3/4", "1/8", "3/8", "5/8", "7/8", "1/16"], id: \.self) { frac in
+                Button(frac) { setFraction(frac, on: f) }
+                    .buttonStyle(.bordered).font(.callout)
+                    .accessibilityIdentifier("frac.\(frac)")
+            }
+        }
+    }
+
+    /// iPad only: the fraction chips under the form while an inches field is being edited.
+    @ViewBuilder private var fractionRow: some View {
+        if let f = inchesFocus {
+            fractionChips(f).frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var fieldsCard: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(visibleFields.enumerated()), id: \.element.id) { i, field in
+                if i > 0 { Divider().padding(.leading, 14) }
+                FieldRow(field: field, metric: metric, raw: $raw, focus: $focus)
+            }
+        }
+        .card()
+    }
+
+    @ViewBuilder private func breakdown(_ rows: [ResultRow]) -> some View {
+        if rows.count > 1 {
+            Text(L("Breakdown")).sectionHeader().padding(.top, Theme.S.xs)
+            VStack(spacing: 0) {
+                ForEach(Array(rows.dropFirst().enumerated()), id: \.element.id) { i, r in
+                    if i > 0 { Divider().padding(.leading, 14) }
+                    HStack {
+                        Text(r.label).font(Theme.F.body).foregroundStyle(Theme.textMuted)
+                        Spacer()
+                        Text(r.value).font(Theme.F.number(18))
+                            .foregroundStyle(r.isCost == true ? Theme.accent : Theme.text)
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 12)
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            .card()
+        }
+    }
+
+    @ViewBuilder private func actions(_ rows: [ResultRow]) -> some View {
+        if !rows.isEmpty {
+            HStack(spacing: 12) {
+                Button {
+                    var inputs = raw
+                    inputs[Self.unitsKey] = metric ? UnitSystem.metric.rawValue : UnitSystem.imperial.rawValue
+                    let item = SavedCalc(toolID: calc.id, toolTitle: title, date: Date(), inputs: inputs, rows: rows)
+                    saved = true
+                    Task {
+                        history.add(item, card: await card(rows, date: item.date))
+                        AdService.shared.requestTrackingIfNeeded()
+                        if history.noteSaveAndCheckReview() {
+                            try? await Task.sleep(for: .seconds(1.5))
+                            requestReview()
+                        }
+                    }
+                } label: {
+                    Label(L(saved ? "Saved" : "Save"), systemImage: saved ? "checkmark" : "tray.and.arrow.down")
+                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(saved)
+                .accessibilityIdentifier("calc.save")
+
+                Button {
+                    sharing = true
+                    Task {
+                        CardSharing.present(card: await card(rows, date: Date()), text: shareText(rows))
+                        sharing = false
+                    }
+                } label: {
+                    // drawing the card takes a moment on older phones: show that it's working
+                    Group {
+                        if sharing { ProgressView() } else { Label(L("Share"), systemImage: "square.and.arrow.up") }
+                    }
+                    .frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .buttonStyle(.bordered)
+                .disabled(sharing)
+                .accessibilityIdentifier("calc.share")
+            }
+        }
+    }
+
+    private var noteCard: some View {
+        // How the figures are worked out: open by default, so it is never hidden
+        VStack(alignment: .leading, spacing: Theme.S.sm) {
+            Label(L("How it's worked out"), systemImage: "function")
+                .font(Theme.F.label).foregroundStyle(Theme.text)
+            Text(L(calc.note(metric: metric)))
+                .font(.system(size: 15)).foregroundStyle(Theme.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Theme.S.lg)
+        .card()
+        .accessibilityElement(children: .combine)
     }
 
     /// The answer panel, pinned above the form: the main result in display type, then the
